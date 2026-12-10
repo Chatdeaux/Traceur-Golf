@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Traceur de balle de golf</title>
-<meta name="claude:search" content="Outil pour dessiner le tracé d'une balle de golf sur une vidéo, comme à la télévision. On charge une vidéo filmée sur trépied, on clique cinq positions de la balle (départ, montée, sommet, descente, arrivée), et une courbe lumineuse animée suit le vol, avec un lissage réglable. Réglage de la couleur, de l'épaisseur et du halo, bandeau de score à remplir (joueur, score, trou, par, distance, club), puis export de la vidéo avec le tout incrusté. Interface en français ou en anglais. Aussi appelé shot tracer, ball tracer ou traceur de trajectoire.">
+<meta name="claude:search" content="Outil pour dessiner le tracé d'une balle de golf sur une vidéo, comme à la télévision. On charge une vidéo, on clique cinq positions de la balle, et une courbe lumineuse animée suit le vol. Styles de tracé enregistrés, bandeau de score, étiquette de résultat (birdie, par, bogey), export fluide en MP4 et montage de plusieurs vidéos bout à bout. Tutoriel intégré, en français ou en anglais. Aussi appelé shot tracer ou ball tracer.">
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAABmJLR0QA/wD/AP+gvaeTAAADg0lEQVRIidVWz09cVRT+zrn3vvfm94AzUKBOpz+kkRbRpIlRY2q0duHe+DfownRh4l+gbnTrylU32rUrsYuqMVqkWju1pRArASo/Rii082bmzbx3jwtLGWBAaMHEk7O6Ofm++33nnnsvdR55AfsZmljtNwHvMwH97xXsvgcEEMSCdkiwUwUuiSeSYnFgSagBVIGqcB0kj0mggSzCPNkiRSd0eBChgsxB34jMbctlqCXhOtrj/LtFLqQbUT9Hb8XDV06djGldjSyY4oQmcen62BcLwS1rlkBToqJNvmmi7RS4kF6EL6ng3f6uXKHvux9+/trHrFURU6fIyzo48+zxD4u4WYumug4OXxr5suk213OoTN8JIm6bhqiH7WkVvP9cAUSfXB6/EMSvw5skZxbmT5iSuL/M3h1wMXD+fP/rr8ZqlVJpYol0K8iWPWBITuwgN84NHGjU6x/dWvyJUmXWtdUN+sAKpAL1TegcAwhQSjMzyTrALXuQRFRE+HZOJzLpD36cGKXkHEyTqFV/BJShh+/cd995L9vT9e3F7ycpvr5ki1OkIQfEnkX1mVPPfzZ8eYQyC+SE4LYnfwSJ30sz3rWZeUqFvLHL7a+KLJpHEL45dPS3K6WLSM+z14DaZq6WoP4B3lzTRoGB5MS+of1kOnnhrp3hWJU07WxuN0cbgqREBWm+NtQ/evVmiVMrZGQLc3ZIsM4iBemQxoviJ2PuVzVdJi9g88jobRR4EuUlOl3I/TEzN0aJijKgR98+AAap1kwBxyUoFnovTa+UlRew2VCwVeaf6Pj0Sf+sV/WY1tbV+kFzxGYpOuMGFb826iZ8F+w0FFuQEAm1XprKtm6TIJkuU6xUBjvCaV2bUYCOiC2xrPaArY7X0rp6yN4b7CuWbt9YLLjk1OI7tkenYh8XT16ZuAY0Wk3XTqaiExXl1UGSbYSHl2sZ7fyqrM/UeCzzVwncXPmBaEHcylAtrEs0kTD+bp9SAjGxYSKwIqWINbNh/bDAsdJp7dO9h6YXpqv5WCzjGVcRE2lmALx2xzC3GTvN0aKa7z6W3rhuHDZx48R1TuGpv/we3T1856rkcjrlKNqFRaGNQhttXte5ow84k5VGcblO7r3xfKxqWHaDvk2sGR0oGsvHPw+nptJu3ezZZ2mtB/c9M96JyWzMNxyoPfssrRFEhOWY2Svch7G/37r/guBv0Lk8ecukHccAAAAASUVORK5CYII=">
 <meta name="apple-mobile-web-app-title" content="Traceur">
@@ -45,13 +45,39 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;padding:20p
 @media (max-width:920px){main{grid-template-columns:minmax(0,1fr);padding:16px}}
 </style>
 <header>
-  <h1>Traceur <span>de balle</span> <small id="ver">v28</small></h1>
+  <h1>Traceur <span>de balle</span> <small id="ver">v34</small></h1>
   <div class="hright">
+    <button class="btn" id="tourBtn" type="button">Tutoriel</button>
     <select id="lang" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option></select>
     <label class="btn" for="file" id="changeBtn" hidden>Changer de vidéo</label>
   </div>
   <input type="file" id="file" accept="video/*" hidden>
 </header>
+
+<style>
+#tour{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px;pointer-events:none}
+.tourbox{pointer-events:auto;max-width:600px;margin:0 auto;background:#1f2b38;border:2px solid var(--accent);border-radius:14px;padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.6);display:grid;gap:8px}
+.tourbox h3{font-family:var(--display);font-size:24px;letter-spacing:.02em;text-transform:uppercase;margin:0;line-height:1.1}
+.tourbox p{margin:0}
+#tourN{color:var(--accent);font-weight:600;font-size:14px}
+.tournav{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tournav .sp{flex:1}
+.tourhl{outline:3px solid var(--accent);outline-offset:4px;border-radius:10px}
+body.touring{padding-bottom:240px}
+</style>
+<div id="tour" hidden role="dialog" aria-label="Tutoriel">
+  <div class="tourbox">
+    <p id="tourN"></p>
+    <h3 id="tourT"></h3>
+    <p id="tourX"></p>
+    <div class="tournav">
+      <button class="btn" id="tourPrev" type="button">Précédent</button>
+      <button class="btn primary" id="tourNext" type="button">Suivant</button>
+      <span class="sp"></span>
+      <button class="btn" id="tourClose" type="button">Fermer</button>
+    </div>
+  </div>
+</div>
 
 <main>
 <section id="stageCol">
@@ -88,6 +114,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;padding:20p
 #overlay{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
 #loupe{position:absolute;top:10px;left:10px;width:150px;height:150px;border-radius:50%;border:2px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.6);pointer-events:none;background:#000}
 #loupe.right{left:auto;right:10px}
+#camOverlay{position:absolute;inset:0;background:rgba(10,15,20,.72);display:grid;place-items:center;padding:16px}
+.cambox{background:#1f2b38;border:1px solid var(--line);border-radius:12px;padding:16px;max-width:340px;display:grid;gap:10px;text-align:center}
+.cambox strong{font-family:var(--display);font-size:22px;letter-spacing:.02em;text-transform:uppercase}
+.cambox p{margin:0;font-size:14px;color:var(--muted)}
+.cambox progress{width:100%;height:10px;accent-color:var(--accent)}
 .transport{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .transport .time{font-variant-numeric:tabular-nums;font-weight:600;margin-left:4px;min-width:15ch}
 .transport .spacer{flex:1}
@@ -112,6 +143,14 @@ kbd{background:#222e3a;border:1px solid var(--line);border-radius:4px;padding:0 
     <video id="video" playsinline webkit-playsinline disablepictureinpicture preload="auto"></video>
     <canvas id="overlay"></canvas>
     <canvas id="loupe" width="300" height="300" hidden></canvas>
+    <div id="camOverlay" hidden>
+      <div class="cambox">
+        <strong id="camOvT">Analyse de la vidéo…</strong>
+        <progress id="camOvP" max="1" value="0"></progress>
+        <p>L'outil mesure le zoom et les mouvements de la caméra pour que le tracé colle au décor. Le pointage s'ouvre juste après.</p>
+        <button class="btn" id="camSkip" type="button">Passer cette étape</button>
+      </div>
+    </div>
   </div>
   <div class="timeline">
     <div id="marks"></div>
@@ -140,12 +179,34 @@ kbd{background:#222e3a;border:1px solid var(--line);border-radius:4px;padding:0 
     <button class="btn" id="trimR" disabled>Annuler les coupes</button>
   </div>
   <p class="hint" id="trimInfo"></p>
+  <p class="hint" id="camMini" hidden></p>
   <p class="hint">Clavier : <kbd>Espace</kbd> lecture, <kbd>←</kbd> <kbd>→</kbd> image par image (avec <kbd>Maj</kbd> : 10 images), <kbd>Home</kbd> revient au départ, <kbd>Suppr</kbd> efface le point choisi, <kbd>Ctrl</kbd>+<kbd>Z</kbd> annule.</p>
 </div>
 </section>
 
 <style>
 aside{display:grid;gap:14px;align-content:start}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px}
+.tabs button{background:transparent;border:0;border-radius:8px;padding:10px 2px;cursor:pointer;font-family:var(--display);font-size:16px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.tabs button.on{background:var(--accent);color:#1a0b06}
+.tabs button:hover:not(.on){color:var(--text)}
+.panel{display:grid;gap:14px}
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mlist li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:6px;align-items:center;background:#1d2833;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.mlist .mname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;font-size:14px}
+.mlist .mdur{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.mlist button{padding:4px 9px}
+#mResult{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
+#mStatus.ok{color:var(--ok)}#mStatus.err{color:#ffb4a6}
+.aids{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.aids summary{cursor:pointer;font-weight:600;font-size:15px}
+.aidsin{display:grid;gap:12px;margin-top:12px}
+#stylePrev{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
+.bcols{display:flex;gap:10px;flex-wrap:wrap}
+.bcols input{position:absolute;opacity:0;width:0;height:0}
+.bcols label{width:44px;height:32px;border-radius:8px;border:2px solid var(--line);cursor:pointer;display:block}
+.bcols input:checked+label{border-color:#fff;box-shadow:0 0 0 2px var(--ink),0 0 0 4px #fff}
+.bcols input:focus-visible+label{outline:2px solid var(--accent);outline-offset:4px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}
 .card h2{font-family:var(--display);font-size:20px;letter-spacing:.03em;text-transform:uppercase;margin:0;display:flex;align-items:center;gap:10px}
 .card h2 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#1a0b06;font-size:16px}
@@ -177,6 +238,13 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
 #result{width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
 </style>
 <aside>
+  <div class="tabs" role="tablist" aria-label="Parties de l'outil">
+    <button type="button" role="tab" data-tab="trace" class="on" aria-selected="true">Tracé</button>
+    <button type="button" role="tab" data-tab="score" aria-selected="false">Bandeau</button>
+    <button type="button" role="tab" data-tab="export" aria-selected="false">Export</button>
+    <button type="button" role="tab" data-tab="montage" aria-selected="false">Montage</button>
+  </div>
+  <div class="panel" data-panel="trace">
   <div class="card">
     <h2><b>1</b>Placer les points</h2>
     <label class="field" for="mode">Méthode
@@ -193,6 +261,9 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
       <li>Répétez jusqu'à l'atterrissage. Cinq à huit points suffisent, dont un au sommet.</li>
     </ol>
     <p>Le tracé reste masqué tant que la vidéo est en pause, pour laisser voir la balle. Lancez la lecture pour le voir. La loupe aide à viser.</p>
+    <details class="aids">
+    <summary>Aides : révéler la balle, suivi automatique, zoom, lissage</summary>
+    <div class="aidsin">
     <label class="check" for="aidOn"><input type="checkbox" id="aidOn">Révéler la balle (surligne en rose ce qui bouge)</label>
     <p id="aidStatus">Compare l'image avec la précédente et la suivante : une balle en vol apparaît comme un petit point rose, même quand on la devine à peine. Un clic simple à côté d'un point rose se cale dessus.</p>
     <div class="row">
@@ -201,15 +272,17 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
     </div>
     <p id="autoStatus">Placez les deux premiers points (Départ et Montée), puis lancez le suivi : l'outil cherche la balle image par image et place les points suivants. Ça marche quand la balle se détache nettement du fond.</p>
     <div class="row">
-      <button class="btn" id="camBtn">Suivre le zoom de la caméra</button>
+      <button class="btn" id="camBtn">Refaire l'analyse de la caméra</button>
       <button class="btn" id="camStop" hidden>Arrêter l'analyse</button>
     </div>
     <label class="check" for="camOn"><input type="checkbox" id="camOn" disabled>Accrocher le tracé au décor</label>
-    <p id="camStatus">Si vous zoomez ou bougez la caméra pendant le coup, lancez cette analyse. Le tracé reste alors accroché au paysage : il s'agrandit avec le zoom et peut sortir du cadre.</p>
+    <p id="camStatus">L'outil analyse la caméra tout seul au chargement de la vidéo. Si elle zoome ou bouge pendant le coup, le tracé reste accroché au paysage : il s'agrandit avec le zoom et peut sortir du cadre.</p>
     <label class="field" for="smooth">Lissage de la courbe
       <input type="range" id="smooth" min="0" max="1" step="0.05" value="0.8">
     </label>
     <p>À gauche, la courbe passe exactement par vos points. À droite, elle est lissée et peut s'en écarter un peu.</p>
+    </div>
+    </details>
     <p class="count" id="count">Aucun point placé</p>
     <div class="row">
       <button class="btn" id="del" disabled>Supprimer le point</button>
@@ -218,8 +291,21 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="styleCard">
     <h2><b>2</b>Style du tracé</h2>
+    <canvas id="stylePrev" width="480" height="270" aria-label="Aperçu du tracé sur une scène d'exemple"></canvas>
+    <p class="hint">Aperçu en direct sur une scène d'exemple.</p>
+    <label class="field" for="styleSel">Style enregistré
+      <select id="styleSel"><option value="">Réglages actuels</option></select>
+    </label>
+    <div class="row">
+      <button class="btn" id="styleSave" type="button">Enregistrer ce style</button>
+      <button class="btn" id="styleDel" type="button" disabled>Supprimer</button>
+    </div>
+    <div class="row" id="styleNameRow" hidden>
+      <input type="text" id="styleName" maxlength="24" placeholder="Nom du style" autocomplete="off" style="flex:1">
+      <button class="btn primary" id="styleOk" type="button">OK</button>
+    </div>
     <div class="swatches" role="radiogroup" aria-label="Couleur du tracé">
       <input type="radio" name="col" id="c1" value="#ff3b30" checked><label for="c1" style="background:#ff3b30" title="Rouge"></label>
       <input type="radio" name="col" id="c2" value="#ff9500"><label for="c2" style="background:#ff9500" title="Orange"></label>
@@ -229,10 +315,10 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
       <input type="radio" name="col" id="c6" value="#ffffff"><label for="c6" style="background:#ffffff" title="Blanc"></label>
     </div>
     <label class="field" for="width">Épaisseur
-      <input type="range" id="width" min="2" max="16" step="0.5" value="6">
+      <input type="range" id="width" min="2" max="16" step="0.5" value="4">
     </label>
     <label class="field" for="glow">Halo lumineux
-      <input type="range" id="glow" min="0" max="4" step="0.1" value="2">
+      <input type="range" id="glow" min="0" max="4" step="0.1" value="0.8">
     </label>
     <label class="field" for="tspeed">Vitesse du tracé : <span id="tspeedV">60 %</span>
       <input type="range" id="tspeed" min="0.2" max="1" step="0.05" value="0.6">
@@ -257,16 +343,24 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
     <label class="check" for="head"><input type="checkbox" id="head" checked>Point lumineux en tête du tracé</label>
   </div>
 
+  </div>
+  <div class="panel" data-panel="score" hidden>
   <div class="card">
-    <h2><b>3</b>Bandeau de score</h2>
+    <h2>Bandeau de score</h2>
     <label class="check" for="bOn"><input type="checkbox" id="bOn">Afficher le bandeau sur la vidéo</label>
     <div class="grid2" id="bFields">
       <label class="field wide" for="bName">Joueur
-        <input type="text" id="bName" maxlength="24" placeholder="Nom" autocomplete="off">
+        <input type="text" id="bName" maxlength="24" placeholder="Nom" autocomplete="off" list="namesList">
+        <datalist id="namesList"></datalist>
       </label>
-      <label class="field wide" for="bCol">Couleur du joueur
-        <input type="color" id="bCol" value="#12233b">
-      </label>
+      <div class="field wide">Couleur du bandeau
+        <div class="bcols" role="radiogroup" aria-label="Couleur du bandeau">
+          <input type="radio" name="bcol" id="bc1" value="#1c3a5e" checked><label for="bc1" style="background:#1c3a5e" title="Bleu"></label>
+          <input type="radio" name="bcol" id="bc2" value="#454f5b"><label for="bc2" style="background:#454f5b" title="Gris"></label>
+          <input type="radio" name="bcol" id="bc3" value="#1e5a40"><label for="bc3" style="background:#1e5a40" title="Vert"></label>
+          <input type="radio" name="bcol" id="bc4" value="#6d1f30"><label for="bc4" style="background:#6d1f30" title="Bordeaux"></label>
+        </div>
+      </div>
       <label class="field" for="bScore">Score
         <input type="text" id="bScore" maxlength="4" placeholder="+2, E, -1" autocomplete="off">
       </label>
@@ -286,7 +380,8 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
         <select id="bUnit"><option value="m">Mètres</option><option value="Y">Yards</option></select>
       </label>
       <label class="field wide" for="bClub">Club
-        <input type="text" id="bClub" maxlength="18" placeholder="Fer 6" autocomplete="off">
+        <input type="text" id="bClub" maxlength="18" placeholder="Fer 6" autocomplete="off" list="clubsList">
+        <datalist id="clubsList"></datalist>
       </label>
       <label class="field" for="bPos">Position
         <select id="bPos"><option value="tr">En haut à droite</option><option value="tl">En haut à gauche</option><option value="br">En bas à droite</option><option value="bl">En bas à gauche</option></select>
@@ -296,16 +391,39 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
       </label>
     </div>
     <p>Les champs vides ne s'affichent pas. Vos saisies sont gardées dans ce navigateur pour la vidéo suivante.</p>
+    <p>Les noms et les clubs déjà saisis sont proposés dès les premières lettres.</p>
+    <div class="row"><button class="btn" id="histClear" type="button" disabled>Oublier les noms et clubs enregistrés</button></div>
   </div>
-
   <div class="card">
-    <h2><b>4</b>Exporter</h2>
+    <h2>Résultat du trou</h2>
+    <label class="field" for="bRes">Résultat à afficher
+      <select id="bRes">
+        <option value="">Aucun</option>
+        <option value="eagle">Eagle</option>
+        <option value="birdie">Birdie</option>
+        <option value="par">Par</option>
+        <option value="bogey">Bogey</option>
+        <option value="double">Double bogey</option>
+        <option value="triple">Triple bogey</option>
+        <option value="x">Pire : une croix</option>
+      </select>
+    </label>
+    <p>L'étiquette apparaît à la fin du tracé, sous le bandeau de score, et s'affiche même si le bandeau est masqué. Rouge sous le par, gris au par, bleu au-dessus, avec les ronds et les carrés des cartes de score.</p>
+  </div>
+  </div>
+  <div class="panel" data-panel="export" hidden>
+  <div class="card">
+    <h2>Exporter</h2>
     <label class="field" for="range">Partie à exporter
       <select id="range">
         <option value="all">Vidéo gardée (entre les coupes)</option>
         <option value="shot">Seulement le coup (1,5 s avant, 3 s après)</option>
       </select>
     </label>
+    <label class="field" for="fname">Nom du fichier
+      <input type="text" id="fname" maxlength="80" autocomplete="off">
+    </label>
+    <p>Laissé vide, le nom se compose tout seul : date, trou, coup, joueur, club, résultat.</p>
     <div class="grid2">
       <label class="field" for="res">Résolution
         <select id="res">
@@ -337,6 +455,36 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
     <video id="result" controls playsinline hidden></video>
     <button class="btn primary" id="save" hidden>Enregistrer la vidéo</button>
   </div>
+  </div>
+  <div class="panel" data-panel="montage" hidden>
+  <div class="card">
+    <h2>Montage</h2>
+    <p>Mettez plusieurs vidéos bout à bout, par exemple vos coups déjà exportés, pour n'en faire qu'une.</p>
+    <div class="row">
+      <label class="btn primary" for="mFiles">Ajouter des vidéos</label>
+      <input type="file" id="mFiles" accept="video/*" multiple hidden>
+    </div>
+    <ol class="mlist" id="mList"></ol>
+    <p class="count" id="mCount">Aucune vidéo ajoutée. Ajoutez-en au moins deux.</p>
+    <label class="field" for="mTrans">Entre deux vidéos
+      <select id="mTrans">
+        <option value="black1">Carton noir d'une seconde</option>
+        <option value="black05">Carton noir d'une demi-seconde</option>
+        <option value="fade">Fondu au noir</option>
+        <option value="cut">Rien, coupe franche</option>
+      </select>
+    </label>
+    <p>L'ordre de la liste est l'ordre du montage : utilisez les flèches pour déplacer une vidéo. La sortie reprend la résolution et la cadence de l'onglet Exporter.</p>
+    <div class="row">
+      <button class="btn primary" id="mGo" type="button" disabled>Créer le montage</button>
+      <button class="btn" id="mCancel" type="button" hidden>Arrêter</button>
+    </div>
+    <progress id="mProg" max="1" value="0" hidden></progress>
+    <p id="mStatus"></p>
+    <video id="mResult" controls playsinline hidden></video>
+    <button class="btn primary" id="mSave" type="button" hidden>Enregistrer le montage</button>
+  </div>
+  </div>
 </aside>
 </main>
 
@@ -353,6 +501,13 @@ Object.assign(EN,{"Couleur du joueur": "Player colour"});
 Object.assign(EN,{"L'export fluide n'a pas abouti sur ce navigateur ({0}). Envoyez ce message à la personne qui maintient l'outil. En attendant, l'export rapide reste possible, mais il peut saccader.": "The smooth export did not succeed on this browser ({0}). Send this message to whoever maintains the tool. Meanwhile the fast export still works, but it may stutter.", " Export fluide.": " Smooth export.", " Export rapide en temps réel : il peut saccader. Pour une vidéo fluide, choisissez Fluide dans le menu Qualité.": " Fast real-time export: it may stutter. For a smooth video, choose Smooth in the Quality menu.", "Ce navigateur ne permet pas l'export fluide : seul l'export rapide est disponible, et il peut saccader. Pour une vidéo fluide, ouvrez l'outil dans Chrome ou Edge sur ordinateur, ou dans Safari à jour.": "This browser cannot do the smooth export: only the fast export is available, and it may stutter. For a smooth video, open the tool in Chrome or Edge on a computer, or in an up-to-date Safari."});
 Object.assign(EN,{" Ce fichier utilise un format (VP9, AV1 ou Opus) que YouTube, Chrome, Firefox et VLC lisent, mais pas toujours l'iPhone ni QuickTime. Pour un MP4 lisible partout, exportez depuis Chrome ou Edge.": " This file uses a format (VP9, AV1 or Opus) that YouTube, Chrome, Firefox and VLC can play, but not always iPhone or QuickTime. For an MP4 that plays everywhere, export from Chrome or Edge.", " Attention : l'encodeur de ce navigateur a perdu {0} images sur {1}, la vidéo peut saccader. Exportez plutôt depuis Chrome ou Edge.": " Warning: this browser's encoder lost {0} of {1} frames, the video may stutter. Export from Chrome or Edge instead.", "Test de l'encodeur vidéo de ce navigateur…": "Testing this browser's video encoder…", " Le son n'a pas pu être ajouté sur ce navigateur.": " The sound could not be added on this browser."});
 Object.assign(EN,{"Cet encodeur perd des images. Essai d'un autre réglage ({0} sur {1})…": "This encoder loses frames. Trying another setting ({0} of {1})…"});
+Object.assign(EN,{"Tracé": "Trace", "Bandeau": "Banner", "Aides : révéler la balle, suivi automatique, zoom, lissage": "Aids: reveal the ball, automatic tracking, zoom, smoothing", "Couleur du bandeau": "Banner colour", "Gris": "Grey", "Vert": "Green", "Bordeaux": "Burgundy", "Parties de l'outil": "Tool sections"});
+Object.assign(EN,{"Tutoriel": "Tutorial", "Précédent": "Back", "Suivant": "Next", "Terminer": "Finish", "Fermer": "Close", "Étape {0} sur {1}": "Step {0} of {1}", "Bienvenue": "Welcome", "Cet outil dessine le tracé de la balle sur vos vidéos de golf, comme à la télévision. Commencez par charger une vidéo filmée sur trépied. Elle reste sur votre appareil.": "This tool draws the ball's flight on your golf videos, like on TV. Start by loading a video filmed on a tripod. It stays on your device.", "Se déplacer dans la vidéo": "Moving through the video", "Faites glisser la barre de temps, ou avancez image par image avec les boutons −1 et +1. Trouvez l'image où le club touche la balle.": "Drag the timeline, or step frame by frame with the −1 and +1 buttons. Find the frame where the club hits the ball.", "Placer 5 points": "Place 5 points", "L'outil vous guide : départ, montée, sommet, descente, arrivée. À chaque étape, avancez la vidéo puis touchez la balle. La consigne s'affiche au-dessus de la vidéo.": "The tool guides you: start, climb, apex, descent, landing. At each step, move the video forward, then tap the ball. The instruction shows above the video.", "Corriger un point": "Fix a point", "Raté ? Retouchez la balle sur la même image : le point se déplace. Gardez le doigt ou la souris appuyé pour viser avec la loupe. Le bouton Annuler défait le dernier geste.": "Missed? Tap the ball again on the same frame: the point moves. Keep your finger or the mouse pressed to aim with the magnifier. The Undo button reverts the last action.", "Voir le tracé": "See the trace", "Le tracé reste masqué en pause pour laisser voir la balle. Appuyez sur Lecture pour le voir s'animer.": "The trace stays hidden while paused so you can see the ball. Press Play to watch it animate.", "Régler le style": "Adjust the style", "Couleur, épaisseur, vitesse du tracé, ralenti après le sommet et façon dont le trait s'efface. Tout se règle en direct.": "Colour, thickness, trace speed, slowdown after the apex and the way the line fades. Everything updates live.", "Balle difficile à voir ?": "Ball hard to see?", "Dépliez les Aides : surlignage de la balle en rose, suivi automatique, et suivi du zoom si la caméra bouge pendant le coup.": "Open the Aids: pink highlight of the ball, automatic tracking, and zoom tracking if the camera moves during the shot.", "Ajouter le bandeau de score": "Add the score banner", "Dans l'onglet Bandeau, cochez l'affichage puis remplissez joueur, score, trou, par, distance et club. Quatre couleurs au choix.": "In the Banner tab, tick the display box, then fill in player, score, hole, par, distance and club. Four colours to choose from.", "Raccourcir la vidéo": "Shorten the video", "Placez-vous au bon instant, puis coupez le début ou la fin. Seule la partie gardée sera exportée.": "Go to the right moment, then trim the start or the end. Only the kept part will be exported.", "Exporter": "Export", "Dans l'onglet Exporter, créez la vidéo puis enregistrez-la. Pour un résultat fluide et lisible partout, utilisez Chrome ou Edge sur ordinateur.": "In the Export tab, create the video, then save it. For a smooth result that plays everywhere, use Chrome or Edge on a computer."});
+Object.assign(EN,{"Analyse du zoom de la caméra en arrière-plan… {0} %. Vous pouvez déjà placer vos points.": "Analysing the camera zoom in the background… {0}%. You can already place your points.", "Caméra fixe détectée : le tracé reste fixé à l'image.": "Fixed camera detected: the trace stays fixed to the picture.", "Zoom ou mouvement de caméra détecté (×{0}) : le tracé est accroché au décor.": "Camera zoom or movement detected (×{0}): the trace is pinned to the scenery.", "Caméra analysée automatiquement au chargement. Zoom mesuré : ×{0}. Le tracé est accroché au décor. Décochez la case pour comparer.": "Camera analysed automatically on load. Measured zoom: ×{0}. The trace is pinned to the scenery. Untick the box to compare.", "Caméra analysée automatiquement au chargement : elle ne bouge pas, le tracé reste fixé à l'image.": "Camera analysed automatically on load: it does not move, the trace stays fixed to the picture.", "L'analyse automatique de la caméra n'a pas abouti. Vous pouvez la lancer à la main avec le bouton ci-dessus.": "The automatic camera analysis did not succeed. You can run it by hand with the button above.", "Refaire l'analyse de la caméra": "Run the camera analysis again", "L'outil analyse la caméra tout seul au chargement de la vidéo. Si elle zoome ou bouge pendant le coup, le tracé reste accroché au paysage : il s'agrandit avec le zoom et peut sortir du cadre.": "The tool analyses the camera by itself when the video loads. If it zooms or moves during the shot, the trace stays pinned to the landscape: it grows with the zoom and can leave the frame."});
+Object.assign(EN,{"Analyse de la vidéo… {0} %": "Analysing the video… {0}%", "Analyse de la vidéo…": "Analysing the video…", "L'outil mesure le zoom et les mouvements de la caméra pour que le tracé colle au décor. Le pointage s'ouvre juste après.": "The tool measures the camera zoom and movement so the trace sticks to the scenery. Pointing opens right after.", "Passer cette étape": "Skip this step", "Analyse de la caméra passée : le tracé reste fixé à l'image. Vous pouvez la relancer dans les Aides de l'onglet Tracé.": "Camera analysis skipped: the trace stays fixed to the picture. You can run it again from the Aids in the Trace tab."});
+Object.assign(EN,{"Les noms et les clubs déjà saisis sont proposés dès les premières lettres.": "Names and clubs you have already entered are suggested as soon as you type the first letters.", "Oublier les noms et clubs enregistrés": "Forget saved names and clubs"});
+Object.assign(EN,{"Aperçu en direct sur une scène d'exemple.": "Live preview on a sample scene.", "Aperçu du tracé sur une scène d'exemple": "Trace preview on a sample scene", "Style enregistré": "Saved style", "Réglages actuels": "Current settings", "Enregistrer ce style": "Save this style", "Supprimer": "Delete", "Nom du style": "Style name", "Résultat du trou": "Hole result", "Résultat à afficher": "Result to show", "Aucun": "None", "Pire : une croix": "Worse: a cross", "L'étiquette apparaît à la fin du tracé, sous le bandeau de score, et s'affiche même si le bandeau est masqué. Rouge sous le par, gris au par, bleu au-dessus, avec les ronds et les carrés des cartes de score.": "The tag appears when the trace ends, under the score banner, and shows even if the banner is hidden. Red under par, grey at par, blue over par, with the circles and squares used on scorecards.", "Nom du fichier": "File name", "Laissé vide, le nom se compose tout seul : date, trou, coup, joueur, club, résultat.": "Left empty, the name builds itself: date, hole, shot, player, club, result."});
+Object.assign(EN,{"Montage": "Montage", "Mettez plusieurs vidéos bout à bout, par exemple vos coups déjà exportés, pour n'en faire qu'une.": "Join several videos end to end, for example the shots you have already exported, into a single one.", "Ajouter des vidéos": "Add videos", "Aucune vidéo ajoutée. Ajoutez-en au moins deux.": "No video added. Add at least two.", "Entre deux vidéos": "Between two videos", "Carton noir d'une seconde": "One-second black card", "Carton noir d'une demi-seconde": "Half-second black card", "Fondu au noir": "Fade through black", "Rien, coupe franche": "Nothing, straight cut", "L'ordre de la liste est l'ordre du montage : utilisez les flèches pour déplacer une vidéo. La sortie reprend la résolution et la cadence de l'onglet Exporter.": "The list order is the montage order: use the arrows to move a video. The output uses the resolution and frame rate from the Export tab.", "Créer le montage": "Create the montage", "Enregistrer le montage": "Save the montage", "Monter d'un rang": "Move up", "Descendre d'un rang": "Move down", "Retirer du montage": "Remove from the montage", "{0} vidéos, durée totale {1}.": "{0} videos, total length {1}.", "1 vidéo. Ajoutez-en au moins une autre.": "1 video. Add at least one more.", "Le montage demande Chrome ou Edge sur ordinateur, ou un Safari à jour.": "The montage needs Chrome or Edge on a computer, or an up-to-date Safari.", "Préparation du montage…": "Preparing the montage…", "Préparation du son : vidéo {0} sur {1}…": "Preparing the sound: video {0} of {1}…", "Montage en cours : vidéo {0} sur {1}, image {2} sur {3}.": "Building the montage: video {0} of {1}, frame {2} of {3}.", "Montage arrêté. Rien n'a été créé.": "Montage stopped. Nothing was created.", "Montage prêt ({0} Mo, {1} × {2}, {3} images/s, durée {4}). Vérifiez-le puis enregistrez-le.": "Montage ready ({0} MB, {1} × {2}, {3} frames/s, length {4}). Check it, then save it.", "Le montage n'a pas abouti ({0}).": "The montage did not succeed ({0}).", "Cette vidéo ne peut pas être lue par votre navigateur : {0}": "Your browser cannot play this video: {0}", "Assembler plusieurs vidéos": "Join several videos", "Dans l'onglet Montage, ajoutez vos vidéos exportées, rangez-les dans l'ordre avec les flèches et choisissez la transition. L'outil en fait une seule vidéo.": "In the Montage tab, add your exported videos, put them in order with the arrows and choose the transition. The tool turns them into a single video."});
 var REV={};Object.keys(EN).forEach(function(k){if(k.indexOf("{0}")<0&&REV[EN[k]]===undefined)REV[EN[k]]=k;});
 var LANG="fr";
 try{LANG=localStorage.getItem("traceur.lang")||((navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en");}catch(e){}
@@ -380,7 +535,7 @@ function applyLang(){
 
 var video=$("video"),overlay=$("overlay"),octx=overlay.getContext("2d"),loupe=$("loupe"),lctx=loupe.getContext("2d");
 var pts=[],sel=-1,undoStack=[],dirty=true,exporting=false,drag=false,pointer=null,loaded=false;
-var style={color:"#ff3b30",width:6,glow:2,head:true,smooth:0.8,speed:0.6,ease:0.3,fade:"apex",hold:0.5,useCam:true};
+var style={color:"#ff3b30",width:4,glow:0.8,head:true,smooth:0.8,speed:0.6,ease:0.3,fade:"apex",hold:0.5,useCam:true};
 var N=24;
 var autoDots=null,autoHalt=false;
 /* Coupes : seule la partie entre trimIn et trimOut est lue en boucle d'apercu et exportee. */
@@ -393,7 +548,7 @@ function trimUI(){
   $("trimInfo").textContent=cut?T("Vidéo gardée : de {0} à {1}, soit {2} s. Le reste ne sera pas exporté.",fmt(trimIn),fmt(tOut()),num((tOut()-trimIn).toFixed(1))):T("Vidéo gardée en entier. Pour la raccourcir, placez-vous à un instant, puis coupez le début ou la fin.");
 }
 /* Mouvements de camera : pour chaque instant, passage image -> repere fixe du decor (ref = S*p + (X,Y)). */
-var cam=null,camHalt=false;
+var cam=null,camHalt=false,camJob=0,camBusy=false;
 function camOn(){return !!cam&&$("camOn").checked;}
 function camAt(t){
   var u=(t-cam.t0)/cam.dt,n=cam.S.length-1;
@@ -560,9 +715,51 @@ function drawTracer(ctx,P,t,H,st){
   ctx.restore();
 }
 
+/* ---------- Resultat du trou et nom de fichier ---------- */
+var RES={eagle:["EAGLE","#b3122a",-2],birdie:["BIRDIE","#e0323c",-1],par:["PAR","#3a4653",0],bogey:["BOGEY","#1f6fb5",1],double:["DOUBLE BOGEY","#17497c",2],triple:["TRIPLE BOGEY","#0f2f52",3],x:["","#0b0d10",9]};
+function drawResult(ctx,W,H,t){
+  var R=RES[board.res];if(!R)return;
+  var al=1;
+  if(pts.length>=2){var te=traceEnd(scenePts(),style);if(t<te)return;al=Math.min(1,(t-te)/0.3);}
+  var s=Math.min(W,H)/1080*board.scale,bw=430*s,m=30*s,g=4*s,hh=64*s;
+  var row3=!!(board.club||board.dist),bh=board.on?(72*s+g+42*s+(row3?g+46*s:0)):0,off=bh?bh+2*g:0;
+  var x=board.pos[1]==="r"?W-m-bw:m,y=board.pos[0]==="t"?m+off:H-m-hh-off,cy=y+hh/2,d=R[2];
+  ctx.save();ctx.globalAlpha=al;ctx.shadowBlur=0;
+  rrect(ctx,x,y,bw,hh,7*s);ctx.fillStyle=R[1];ctx.fill();
+  ctx.strokeStyle="#fff";ctx.lineWidth=3*s;ctx.lineCap="round";
+  if(board.res==="x"){
+    var q=17*s,cx0=x+bw/2;ctx.lineWidth=6*s;
+    ctx.beginPath();ctx.moveTo(cx0-q,cy-q);ctx.lineTo(cx0+q,cy+q);ctx.moveTo(cx0+q,cy-q);ctx.lineTo(cx0-q,cy+q);ctx.stroke();
+  }else{
+    var sx=x+38*s;
+    if(d<0){ctx.beginPath();ctx.arc(sx,cy,13*s,0,Math.PI*2);ctx.stroke();if(d<=-2){ctx.beginPath();ctx.arc(sx,cy,20*s,0,Math.PI*2);ctx.stroke();}}
+    else if(d>0){ctx.strokeRect(sx-12*s,cy-12*s,24*s,24*s);if(d>=2)ctx.strokeRect(sx-19*s,cy-19*s,38*s,38*s);}
+    var left=d===0?x:x+66*s,tw=x+bw-left;
+    ctx.font="700 "+(36*s)+"px \"Barlow Condensed\",\"Arial Narrow\",sans-serif";
+    var mw=ctx.measureText(R[0]).width;if(mw>tw-20*s)ctx.font="700 "+(36*s*(tw-20*s)/mw)+"px \"Barlow Condensed\",\"Arial Narrow\",sans-serif";
+    ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(R[0],left+tw/2,cy+2*s);
+  }
+  ctx.restore();
+}
+function slug(v){return String(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"");}
+function autoName(){
+  var d=new Date(),p2=function(n){return (n<10?"0":"")+n;},parts=[d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())];
+  var hole=parseInt(board.hole,10),shot=parseInt(board.shot,10);
+  if(hole)parts.push((LANG==="en"?"Hole":"Trou")+p2(hole));
+  if(shot)parts.push((LANG==="en"?"Shot":"Coup")+shot);
+  if(board.name)parts.push(slug(board.name));
+  if(board.club)parts.push(slug(board.club));
+  if(RES[board.res])parts.push(board.res==="x"?"X":slug(RES[board.res][0]));
+  if(parts.length===1&&srcFile)parts.push(slug(srcFile.name.replace(/\.[^.]+$/,"")).slice(0,40)||"video");
+  return parts.join("_");
+}
+function nameUI(){$("fname").placeholder=autoName();}
+function fileBase(){var v=$("fname").value.trim().replace(/[^\p{L}\p{N} ._-]+/gu,"-").replace(/^[-. ]+|[-. ]+$/g,"");return v||autoName();}
+
 /* ---------- Bandeau de score ---------- */
-var board={on:false,col:"#12233b",name:"",score:"",hole:"",par:"",shot:"",dist:"",unit:"m",club:"",pos:"tr",scale:1};
+var board={on:false,res:"",col:"#1c3a5e",name:"",score:"",hole:"",par:"",shot:"",dist:"",unit:"m",club:"",pos:"tr",scale:1};
 function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function mixW(hex,k){var v=parseInt(hex.slice(1),16),r=v>>16&255,g=v>>8&255,b=v&255;function m(c){return Math.round(c+(255-c)*k);}return "rgb("+m(r)+","+m(g)+","+m(b)+")";}
 function lum(hex){var v=parseInt(hex.slice(1),16);return (0.299*(v>>16&255)+0.587*(v>>8&255)+0.114*(v&255))/255;}
 function drawBoard(ctx,W,H,accent){
   if(!board.on)return;
@@ -570,7 +767,7 @@ function drawBoard(ctx,W,H,accent){
   var row3=!!(board.club||board.dist),bh=h1+g+h2+(row3?g+h3:0);
   var x=board.pos[1]==="r"?W-m-bw:m,y=board.pos[0]==="t"?m:H-m-bh;
   var cs=88*s,ch=108*s,cm=bw-cs-ch-2*g,xr=x+cs+g+cm+g,lw=cs+g+cm;
-  var NAVY="#12233b",MID="#27466e",PALE="#b9cbe4",WHITE="#f6f8fb";
+  var NAVY=/^#[0-9a-f]{6}$/i.test(board.col)?board.col:"#1c3a5e",MID=mixW(NAVY,0.22),PALE=mixW(NAVY,0.72),WHITE="#f6f8fb";
   function F(px,wt){return (wt||700)+" "+px+"px \"Barlow Condensed\",\"Arial Narrow\",sans-serif";}
   function box(bx,by,w,h,col){rrect(ctx,bx,by,w,h,rad);ctx.fillStyle=col;ctx.fill();}
   function txt(t,tx,ty,px,col,align,maxW){
@@ -582,7 +779,7 @@ function drawBoard(ctx,W,H,accent){
   /* ligne 1 : score, joueur, trou */
   box(x,y,cs,h1,accent);
   if(board.score)txt(String(board.score).toUpperCase(),x+cs/2,y+h1/2+2*s,40*s,lum(accent)>0.7?NAVY:"#fff","center",cs-14*s);
-  var pc=/^#[0-9a-f]{6}$/i.test(board.col)?board.col:NAVY;
+  var pc=NAVY;
   box(x+cs+g,y,cm,h1,pc);
   if(board.name)txt(board.name.toUpperCase(),x+cs+g+cm-18*s,y+h1/2+2*s,40*s,lum(pc)>0.6?NAVY:"#fff","right",cm-34*s);
   box(xr,y,ch,h1,WHITE);
@@ -610,43 +807,76 @@ function drawBoard(ctx,W,H,accent){
   ctx.restore();
 }
 (function(){
-  var map={bCol:"col",bOn:"on",bName:"name",bScore:"score",bHole:"hole",bPar:"par",bShot:"shot",bDist:"dist",bUnit:"unit",bClub:"club",bPos:"pos",bScale:"scale"};
+  var map={bRes:"res",bOn:"on",bName:"name",bScore:"score",bHole:"hole",bPar:"par",bShot:"shot",bDist:"dist",bUnit:"unit",bClub:"club",bPos:"pos",bScale:"scale"};
   try{var sv=JSON.parse(localStorage.getItem("traceur.board")||"null");if(sv&&typeof sv==="object")for(var k in board)if(sv[k]!==undefined)board[k]=sv[k];}catch(e){}
   board.scale=+board.scale||1;
+  var radios=document.querySelectorAll("input[name=bcol]"),found=false;
+  radios.forEach(function(r){if(r.value===board.col){r.checked=true;found=true;}});
+  if(!found){board.col=radios[0].value;radios[0].checked=true;}
+  radios.forEach(function(r){r.addEventListener("change",function(){
+    board.col=r.value;
+    try{localStorage.setItem("traceur.board",JSON.stringify(board));}catch(e){}
+    dirty=true;
+  });});
   Object.keys(map).forEach(function(id){
     var el=$(id),key=map[id];
     if(el.type==="checkbox")el.checked=!!board[key];else el.value=board[key];
     var up=function(){
       board[key]=el.type==="checkbox"?el.checked:el.type==="range"?+el.value:el.value.trim();
       try{localStorage.setItem("traceur.board",JSON.stringify(board));}catch(e){}
-      dirty=true;
+      dirty=true;nameUI();
     };
     el.addEventListener("input",up);el.addEventListener("change",up);
   });
+  /* Historique des noms et des clubs : propose dans la liste du champ des les premieres lettres. */
+  var HK={bName:["traceur.names","namesList"],bClub:["traceur.clubs","clubsList"]};
+  function histGet(k){try{var a=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(a)?a.filter(function(x){return typeof x==="string";}):[];}catch(e){return [];}}
+  function histDraw(){
+    var any=false;
+    Object.keys(HK).forEach(function(id){
+      var a=histGet(HK[id][0]),dl=$(HK[id][1]);dl.textContent="";
+      a.forEach(function(v){var o=document.createElement("option");o.value=v;dl.appendChild(o);});
+      if(a.length)any=true;
+    });
+    $("histClear").disabled=!any;
+  }
+  function histAdd(id){
+    var v=$(id).value.trim();if(!v)return;
+    var a=histGet(HK[id][0]).filter(function(x){return x.toLowerCase()!==v.toLowerCase();});
+    a.unshift(v);if(a.length>40)a.length=40;
+    try{localStorage.setItem(HK[id][0],JSON.stringify(a));}catch(e){}
+    histDraw();
+  }
+  window.__histSave=function(){histAdd("bName");histAdd("bClub");};
+  Object.keys(HK).forEach(function(id){$(id).addEventListener("change",function(){histAdd(id);});});
+  $("histClear").onclick=function(){Object.keys(HK).forEach(function(id){try{localStorage.removeItem(HK[id][0]);}catch(e){}});histDraw();};
+  histDraw();
   if(document.fonts&&document.fonts.load)document.fonts.load('700 20px "Barlow Condensed"').then(function(){dirty=true;}).catch(function(){});
 })();
 
 /* ---------- Exemple animé (avant chargement) ---------- */
 var demo=$("demo"),dctx=demo.getContext("2d");
 var demoPts=[{x:215,y:452,t:0.6},{x:330,y:250,t:1.1},{x:470,y:120,t:1.8},{x:610,y:150,t:2.6},{x:705,y:262,t:3.3},{x:742,y:338,t:3.7}];
-function drawDemo(t){
-  var w=960,h=540,g=dctx.createLinearGradient(0,0,0,h);
+function drawScene(ctx,t,st){
+  var w=960,h=540,g=ctx.createLinearGradient(0,0,0,h);
   g.addColorStop(0,"#5b93c4");g.addColorStop(.62,"#c9dfec");
-  dctx.fillStyle=g;dctx.fillRect(0,0,w,h);
-  dctx.fillStyle="#6f8f86";dctx.beginPath();dctx.moveTo(0,330);dctx.quadraticCurveTo(240,270,480,320);dctx.quadraticCurveTo(740,360,960,300);dctx.lineTo(960,540);dctx.lineTo(0,540);dctx.fill();
-  dctx.fillStyle="#3f7d4c";dctx.beginPath();dctx.moveTo(0,370);dctx.quadraticCurveTo(480,320,960,360);dctx.lineTo(960,540);dctx.lineTo(0,540);dctx.fill();
-  dctx.fillStyle="#58a05f";dctx.beginPath();dctx.moveTo(60,540);dctx.quadraticCurveTo(300,400,700,350);dctx.quadraticCurveTo(800,345,830,352);dctx.quadraticCurveTo(560,420,420,540);dctx.fill();
-  dctx.strokeStyle="#f4f4f4";dctx.lineWidth=2;dctx.beginPath();dctx.moveTo(760,340);dctx.lineTo(760,296);dctx.stroke();
-  dctx.fillStyle="#ff3b30";dctx.beginPath();dctx.moveTo(760,296);dctx.lineTo(782,303);dctx.lineTo(760,310);dctx.fill();
-  dctx.fillStyle="#1d2a33";dctx.beginPath();dctx.ellipse(200,470,26,7,0,0,Math.PI*2);dctx.fill();
-  dctx.fillRect(194,392,12,76);dctx.beginPath();dctx.arc(200,380,11,0,Math.PI*2);dctx.fill();
-  drawTracer(dctx,demoPts,t,h,{color:"#ff3b30",width:9,glow:2,head:true,smooth:0.8,ease:0.3,fade:"apex",hold:0.4});
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  ctx.fillStyle="#6f8f86";ctx.beginPath();ctx.moveTo(0,330);ctx.quadraticCurveTo(240,270,480,320);ctx.quadraticCurveTo(740,360,960,300);ctx.lineTo(960,540);ctx.lineTo(0,540);ctx.fill();
+  ctx.fillStyle="#3f7d4c";ctx.beginPath();ctx.moveTo(0,370);ctx.quadraticCurveTo(480,320,960,360);ctx.lineTo(960,540);ctx.lineTo(0,540);ctx.fill();
+  ctx.fillStyle="#58a05f";ctx.beginPath();ctx.moveTo(60,540);ctx.quadraticCurveTo(300,400,700,350);ctx.quadraticCurveTo(800,345,830,352);ctx.quadraticCurveTo(560,420,420,540);ctx.fill();
+  ctx.strokeStyle="#f4f4f4";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(760,340);ctx.lineTo(760,296);ctx.stroke();
+  ctx.fillStyle="#ff3b30";ctx.beginPath();ctx.moveTo(760,296);ctx.lineTo(782,303);ctx.lineTo(760,310);ctx.fill();
+  ctx.fillStyle="#1d2a33";ctx.beginPath();ctx.ellipse(200,470,26,7,0,0,Math.PI*2);ctx.fill();
+  ctx.fillRect(194,392,12,76);ctx.beginPath();ctx.arc(200,380,11,0,Math.PI*2);ctx.fill();
+  drawTracer(ctx,demoPts,t,h,st);
 }
+function demoStyle(k){return Object.assign({},style,{useCam:false,bs:k});}
+function drawDemo(t){drawScene(dctx,t,demoStyle(1));}
 var demoStart=null,reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 function demoLoop(ts){
   if(loaded)return;
   if(demoStart===null)demoStart=ts;
-  drawDemo(((ts-demoStart)/1000)%7.6);
+  drawDemo(((ts-demoStart)/1000)%(fadeEnd(demoPts,demoStyle(1))+0.8));
   requestAnimationFrame(demoLoop);
 }
 drawDemo(2.2);
@@ -656,16 +886,16 @@ if(!reduce)requestAnimationFrame(demoLoop);
 function loadFile(f){
   if(!f)return;
   $("loadErr").hidden=true;
-  srcFile=f;srcFps=0;fpsDiffs=[];lastMT=-1;
+  srcFile=f;setTimeout(nameUI,0);srcFps=0;fpsDiffs=[];lastMT=-1;
   if(video.src)URL.revokeObjectURL(video.src);
-  pts=[];sel=-1;undoStack=[];active=0;hintMsg="";trimIn=0;trimOut=null;cam=null;$("camOn").checked=false;$("camOn").disabled=true;$("camStatus").textContent=T(CAM_TXT);
+  pts=[];sel=-1;undoStack=[];active=0;hintMsg="";trimIn=0;trimOut=null;cam=null;camJob++;$("camMini").hidden=true;if(camBusy){camBusy=false;$("camOverlay").hidden=true;lockUI(false);}$("camOn").checked=false;$("camOn").disabled=true;$("camStatus").textContent=T(CAM_TXT);
   video.src=URL.createObjectURL(f);
   video.load();
 }
 $("file").addEventListener("change",function(e){loadFile(e.target.files[0]);e.target.value="";});
 ["dragover","dragenter"].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();$("drop").classList.add("over");});});
 ["dragleave","drop"].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();$("drop").classList.remove("over");});});
-document.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];if(f&&!exporting)loadFile(f);});
+document.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];if(f&&(!exporting||camBusy))loadFile(f);});
 video.addEventListener("loadedmetadata",function(){
   var w=video.videoWidth,h=video.videoHeight;
   if(!w||!h){showLoadErr();return;}
@@ -677,6 +907,7 @@ video.addEventListener("loadedmetadata",function(){
   sizeOverlay();
   video.currentTime=0.001;
   refresh();
+  setTimeout(camBackground,400);
 });
 function showLoadErr(){
   var e=$("loadErr");e.hidden=false;
@@ -724,7 +955,7 @@ function render(){
   }
   if(!aiming)drawTracer(octx,pts,t,h,pst);
   if(editing&&aidReady()){octx.imageSmoothingEnabled=false;octx.drawImage(aid.hl,0,0,w,h);octx.imageSmoothingEnabled=true;}
-  drawBoard(octx,w,h,style.color);
+  drawBoard(octx,w,h,style.color);drawResult(octx,w,h,t);
   if(autoDots){octx.fillStyle="#ffe14d";for(var a=0;a<autoDots.length;a++){octx.beginPath();octx.arc(autoDots[a].x,autoDots[a].y,3*k,0,Math.PI*2);octx.fill();}}
   if(editing){
     var disp=pts;
@@ -1040,7 +1271,7 @@ function lockUI(v){
   exporting=v;
   ["b0","b10","b1","f1","f10","play","seek","speed","fps","range","mode","trimA","trimB","quality","res","ofps"].forEach(function(id){$(id).disabled=v;});
   overlay.style.cursor=v?"default":"crosshair";
-  refresh();
+  refresh();mRefresh();
 }
 function findBlob(Gp,Gc,Gn,w,h,cx,cy,r,u){
   var a=Math.max(1,Math.round(1.5*u)),bb=a*3,x,y;
@@ -1125,7 +1356,15 @@ $("auto").addEventListener("click",async function(){
 });
 
 /* ---------- Suivi du zoom et des mouvements de camera ---------- */
+function blur3(g,w,h){
+  var t=new Float32Array(w*h),o=new Float32Array(w*h),x,y,i;
+  for(y=0;y<h;y++)for(x=0;x<w;x++){i=y*w+x;t[i]=(g[x>0?i-1:i]+g[i]+g[x<w-1?i+1:i])/3;}
+  for(y=0;y<h;y++)for(x=0;x<w;x++){i=y*w+x;o[i]=(t[y>0?i-w:i]+t[i]+t[y<h-1?i+w:i])/3;}
+  return o;
+}
 function pyramid(g,w,h){
+  /* Lissage avant alignement : sans lui, le bruit de l'image fait deriver la mesure. */
+  g=blur3(blur3(g,w,h),w,h);
   var L=[{g:g,w:w,h:h}];
   while(Math.min(w,h)>=48&&L.length<4){
     var w2=w>>1,h2=h>>1,o=new Float32Array(w2*h2);
@@ -1133,6 +1372,20 @@ function pyramid(g,w,h){
     g=o;w=w2;h=h2;L.push({g:g,w:w,h:h});
   }
   return L;
+}
+function alignResidual(A,B,s,tx,ty){
+  var a=A.g,b=B.g,w=A.w,h=A.h,cx=(w-1)/2,cy=(h-1)/2,m=Math.round(Math.min(w,h)*0.08),sum=0,cnt=0;
+  for(var y=m;y<h-m;y++){
+    var v=s*(y-cy)+cy+ty;if(v<1||v>=h-2)continue;
+    var y0=v|0,fy=v-y0;
+    for(var x=m;x<w-m;x++){
+      var u=s*(x-cx)+cx+tx;if(u<1||u>=w-2)continue;
+      var x0=u|0,fx=u-x0,i=y0*w+x0;
+      var val=(b[i]*(1-fx)+b[i+1]*fx)*(1-fy)+(b[i+w]*(1-fx)+b[i+w+1]*fx)*fy,r=val-a[y*w+x];
+      sum+=r<0?-r:r;cnt++;
+    }
+  }
+  return cnt?sum/cnt:1e9;
 }
 /* Aligne l'image B sur A (zoom + glissement), du plus grossier au plus fin. Retour en pixels du niveau 0. */
 function alignFrames(A,B){
@@ -1168,12 +1421,73 @@ function alignFrames(A,B){
     }
   }
   if(!isFinite(s+tx+ty)||s<0.6||s>1.6)return {s:1,tx:0,ty:0};
+  /* On ne garde le mouvement trouve que s'il explique mieux l'image que "rien n'a bouge" :
+     sur un fond sans relief (ciel, bruit), l'alignement derive tout seul. */
+  var r1=alignResidual(A[0],B[0],s,tx,ty),r0=alignResidual(A[0],B[0],1,0,0);
+  if(!(r1<r0*0.88))return {s:1,tx:0,ty:0};
   return {s:s,tx:tx,ty:ty};
 }
 $("camStop").onclick=function(){camHalt=true;};
 $("camOn").addEventListener("change",function(){dirty=true;});
+$("camSkip").onclick=function(){
+  if(!camBusy)return;
+  camJob++;camBusy=false;$("camOverlay").hidden=true;lockUI(false);
+  $("camMini").hidden=false;$("camMini").textContent=T("Analyse de la caméra passée : le tracé reste fixé à l'image. Vous pouvez la relancer dans les Aides de l'onglet Tracé.");
+};
+/* Au chargement : meme analyse, en arriere-plan sur une copie cachee de la video, sans bloquer l'outil. */
+async function camBackground(){
+  var job=++camJob,st=$("camStatus"),mini=$("camMini");
+  var W=video.videoWidth,H=video.videoHeight,sc=256/Math.max(W,H),bw=Math.round(W*sc),bh=Math.round(H*sc),ratio=W/bw;
+  var v=document.createElement("video");v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";
+  v.style.cssText="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none";
+  document.body.appendChild(v);v.src=video.src;v.load();
+  function done(){try{v.removeAttribute("src");v.load();v.remove();}catch(e){}}
+  try{
+    if(v.readyState<1)await new Promise(function(r){v.addEventListener("loadedmetadata",r,{once:true});setTimeout(r,5000);});
+    var cv=document.createElement("canvas");cv.width=bw;cv.height=bh;
+    var cx2=cv.getContext("2d",{willReadFrequently:true}),dur=video.duration,step=1/15,n=Math.floor((dur-0.02)/step);
+    if(!(n>=2)||job!==camJob){done();return;}
+    var grab=async function(t){
+      await seekVid(v,t);await nextPaint();
+      cx2.drawImage(v,0,0,bw,bh);
+      var d=cx2.getImageData(0,0,bw,bh).data,g=new Float32Array(bw*bh);
+      for(var i=0,j=0;i<g.length;i++,j+=4)g[i]=(d[j]*77+d[j+1]*150+d[j+2]*29)/256;
+      return pyramid(g,bw,bh);
+    };
+    camBusy=true;lockUI(true);$("camOverlay").hidden=false;$("camOvP").value=0;$("camOvT").textContent=T("Analyse de la vidéo…");mini.hidden=true;
+    var S=[1],X=[0],Y=[0],cxv=(bw-1)/2*ratio,cyv=(bh-1)/2*ratio,prev=await grab(0);
+    for(var k=1;k<=n;k++){
+      if(job!==camJob){done();return;}
+      var cur=await grab(k*step),a=alignFrames(prev,cur);
+      var dx=cxv*(1-a.s)+a.tx*ratio,dy=cyv*(1-a.s)+a.ty*ratio,Sk=S[k-1];
+      S.push(Sk/a.s);X.push(X[k-1]-Sk*dx/a.s);Y.push(Y[k-1]-Sk*dy/a.s);
+      prev=cur;
+      if(k%3===0){$("camOvP").value=k/n;$("camOvT").textContent=T("Analyse de la vidéo… {0} %",Math.round(100*k/n));}
+    }
+    done();
+    if(job!==camJob)return;
+    camBusy=false;$("camOverlay").hidden=true;lockUI(false);mini.hidden=false;
+    var zmin=1,zmax=1,dm=0;
+    for(var q=0;q<S.length;q++){var z=1/S[q];if(z<zmin)zmin=z;if(z>zmax)zmax=z;dm=Math.max(dm,Math.abs(X[q]),Math.abs(Y[q]));}
+    if(zmax<1.012&&zmin>0.988&&dm<0.004*Math.max(W,H)){
+      cam=null;$("camOn").checked=false;$("camOn").disabled=true;
+      mini.textContent=T("Caméra fixe détectée : le tracé reste fixé à l'image.");
+      st.textContent=T("Caméra analysée automatiquement au chargement : elle ne bouge pas, le tracé reste fixé à l'image.");
+    }else{
+      var zt=num((zmax>=1/zmin?zmax:zmin).toFixed(2));
+      cam={t0:0,dt:step,S:S,X:X,Y:Y};$("camOn").disabled=false;$("camOn").checked=true;
+      mini.textContent=T("Zoom ou mouvement de caméra détecté (×{0}) : le tracé est accroché au décor.",zt);
+      st.textContent=T("Caméra analysée automatiquement au chargement. Zoom mesuré : ×{0}. Le tracé est accroché au décor. Décochez la case pour comparer.",zt);
+    }
+    dirty=true;
+  }catch(e){
+    done();
+    if(job===camJob){if(camBusy){camBusy=false;$("camOverlay").hidden=true;lockUI(false);}mini.hidden=true;st.textContent=T("L'analyse automatique de la caméra n'a pas abouti. Vous pouvez la lancer à la main avec le bouton ci-dessus.");}
+  }
+}
 $("camBtn").addEventListener("click",async function(){
   if(exporting||!loaded)return;
+  camJob++;$("camMini").hidden=true;
   var st=$("camStatus"),W=video.videoWidth,H=video.videoHeight,sc=256/Math.max(W,H),bw=Math.round(W*sc),bh=Math.round(H*sc),ratio=W/bw;
   var cv=document.createElement("canvas");cv.width=bw;cv.height=bh;
   var cx2=cv.getContext("2d",{willReadFrequently:true});
@@ -1381,7 +1695,7 @@ async function exportHQ(){
         await seekFrame(Math.min(dmax,t+0.001));
         ectx.setTransform(1,0,0,1,0,0);ectx.drawImage(video,0,0,w,h);
         ectx.setTransform(kx,0,0,ky,0,0);
-        drawTracer(ectx,pts,t,H,est);drawBoard(ectx,W,H,style.color);
+        drawTracer(ectx,pts,t,H,est);drawBoard(ectx,W,H,style.color);drawResult(ectx,W,H,t);
         var vf=new VideoFrame(ec,{timestamp:Math.round(i*1e6/f),duration:Math.round(1e6/f)});
         ve.encode(vf,{keyFrame:needKey||i%(2*f)===0});vf.close();needKey=false;
         while(ve.encodeQueueSize>3)await sleep(8);
@@ -1422,6 +1736,7 @@ async function exportHQ(){
 }
 $("export").addEventListener("click",async function(){
   if(exporting||pts.length<2)return;
+  if(window.__histSave)window.__histSave();
   if(HQ_OK&&$("quality").value==="hq"){exportHQ();return;}
   var mime=pickMime(),W0=video.videoWidth,H0=video.videoHeight,osc=outScale(),w=Math.floor(W0*osc/2)*2,h=Math.floor(H0*osc/2)*2,rst=Object.assign({},style,{bs:w/W0});
   var ec=document.createElement("canvas");ec.width=w;ec.height=h;
@@ -1465,7 +1780,7 @@ $("export").addEventListener("click",async function(){
   await seekTo(t0);
   video.playbackRate=1;video.muted=false;
   var finished=false;
-  function paint(){ectx.setTransform(1,0,0,1,0,0);ectx.drawImage(video,0,0,w,h);ectx.setTransform(w/W0,0,0,h/H0,0,0);drawTracer(ectx,pts,video.currentTime,H0,rst);drawBoard(ectx,W0,H0,style.color);}
+  function paint(){ectx.setTransform(1,0,0,1,0,0);ectx.drawImage(video,0,0,w,h);ectx.setTransform(w/W0,0,0,h/H0,0,0);drawTracer(ectx,pts,video.currentTime,H0,rst);drawBoard(ectx,W0,H0,style.color);drawResult(ectx,W0,H0,video.currentTime);}
   function finish(){
     if(finished)return;finished=true;
     video.pause();
@@ -1488,36 +1803,318 @@ $("export").addEventListener("click",async function(){
   frame();
 });
 
-$("save").addEventListener("click",async function(){
-  if(!resultBlob)return;
-  var name="golf-tracer."+resultExt,dl=null;
+async function saveFile(blob,url,name,say){
+  if(!blob)return;
+  var dl=null;
   try{if(window.claude&&window.claude.use)dl=await window.claude.use("downloads");}catch(e){}
   if(dl){
-    try{await dl.save({filename:name,data:resultBlob});setStatus(T("Vidéo enregistrée sous le nom {0}.",name),"ok");}
+    try{await dl.save({filename:name,data:blob});say(T("Vidéo enregistrée sous le nom {0}.",name),"ok");}
     catch(err){
       var code=err&&err.code;
-      if(code==="declined")setStatus(T("Enregistrement annulé. La vidéo reste disponible ci-dessus."));
-      else if(code==="rate_limited")setStatus(T("Une demande d'enregistrement est déjà ouverte. Répondez-y, puis réessayez."),"err");
-      else if(code==="host_unavailable")setStatus(T("Cette application ne peut pas enregistrer de fichier. Ouvrez la page dans un navigateur sur ordinateur."),"err");
-      else setStatus(T("L'enregistrement n'a pas abouti. Vous pouvez aussi utiliser le menu du lecteur ci-dessus (clic droit, Enregistrer la vidéo sous)."),"err");
+      if(code==="declined")say(T("Enregistrement annulé. La vidéo reste disponible ci-dessus."));
+      else if(code==="rate_limited")say(T("Une demande d'enregistrement est déjà ouverte. Répondez-y, puis réessayez."),"err");
+      else if(code==="host_unavailable")say(T("Cette application ne peut pas enregistrer de fichier. Ouvrez la page dans un navigateur sur ordinateur."),"err");
+      else say(T("L'enregistrement n'a pas abouti. Vous pouvez aussi utiliser le menu du lecteur ci-dessus (clic droit, Enregistrer la vidéo sous)."),"err");
     }
     return;
   }
   try{
-    var a=document.createElement("a");a.href=resultUrl;a.download=name;document.body.appendChild(a);a.click();a.remove();
-    setStatus(T("Si le téléchargement ne démarre pas, utilisez le menu du lecteur ci-dessus (clic droit, Enregistrer la vidéo sous)."));
-  }catch(e){setStatus(T("Utilisez le menu du lecteur ci-dessus (clic droit, Enregistrer la vidéo sous)."),"err");}
+    var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    say(T("Si le téléchargement ne démarre pas, utilisez le menu du lecteur ci-dessus (clic droit, Enregistrer la vidéo sous)."));
+  }catch(e){say(T("Utilisez le menu du lecteur ci-dessus (clic droit, Enregistrer la vidéo sous)."),"err");}
+}
+$("save").addEventListener("click",function(){saveFile(resultBlob,resultUrl,fileBase()+"."+resultExt,setStatus);});
+
+/* ---------- Montage : plusieurs videos bout a bout ---------- */
+var mClips=[],mStop=false,mBlob=null,mUrl=null;
+function mSay(msg,cls){var e=$("mStatus");e.textContent=msg;e.className=cls||"";}
+function mRefresh(){
+  var ol=$("mList");ol.textContent="";
+  mClips.forEach(function(c,i){
+    var li=document.createElement("li"),nm=document.createElement("span"),du=document.createElement("span");
+    nm.className="mname";nm.textContent=(i+1)+". "+c.name;nm.title=c.name;du.className="mdur";du.textContent=fmt(c.dur).replace(/\.\d+$/,"");
+    li.appendChild(nm);li.appendChild(du);
+    [["↑",T("Monter d'un rang"),function(){if(i>0){var t=mClips[i-1];mClips[i-1]=c;mClips[i]=t;mRefresh();}},i===0],
+     ["↓",T("Descendre d'un rang"),function(){if(i<mClips.length-1){var t=mClips[i+1];mClips[i+1]=c;mClips[i]=t;mRefresh();}},i===mClips.length-1],
+     ["✕",T("Retirer du montage"),function(){try{URL.revokeObjectURL(c.url);}catch(e){}mClips.splice(i,1);mRefresh();},false]].forEach(function(d){
+      var b=document.createElement("button");b.type="button";b.className="btn";b.textContent=d[0];b.title=d[1];b.setAttribute("aria-label",d[1]);
+      b.disabled=d[3]||exporting;b.addEventListener("click",d[2]);li.appendChild(b);
+    });
+    ol.appendChild(li);
+  });
+  var n=mClips.length,tot=0;mClips.forEach(function(c){tot+=c.dur;});
+  $("mCount").textContent=n===0?T("Aucune vidéo ajoutée. Ajoutez-en au moins deux."):n===1?T("1 vidéo. Ajoutez-en au moins une autre."):T("{0} vidéos, durée totale {1}.",n,fmt(tot).replace(/\.\d+$/,""));
+  $("mGo").disabled=n<2||exporting||!HQ_OK;
+  $("mTrans").disabled=exporting;
+  if(!HQ_OK&&!$("mStatus").textContent)mSay(T("Le montage demande Chrome ou Edge sur ordinateur, ou un Safari à jour."),"err");
+}
+function mProbe(file){return new Promise(function(res){
+  var v=document.createElement("video"),url=URL.createObjectURL(file),done=false;
+  function fin(ok){if(done)return;done=true;res(ok?{file:file,name:file.name,url:url,dur:v.duration,w:v.videoWidth,h:v.videoHeight}:null);if(!ok)URL.revokeObjectURL(url);v.removeAttribute("src");v.load();}
+  v.preload="metadata";v.muted=true;
+  v.onloadedmetadata=function(){fin(isFinite(v.duration)&&v.duration>0&&v.videoWidth>0);};
+  v.onerror=function(){fin(false);};setTimeout(function(){fin(false);},8000);
+  v.src=url;
+});}
+$("mFiles").addEventListener("change",async function(e){
+  var fl=Array.prototype.slice.call(e.target.files||[]);e.target.value="";
+  fl.sort(function(a,b){return a.name.localeCompare(b.name,undefined,{numeric:true});});
+  for(var i=0;i<fl.length;i++){
+    var c=await mProbe(fl[i]);
+    if(c)mClips.push(c);else mSay(T("Cette vidéo ne peut pas être lue par votre navigateur : {0}",fl[i].name),"err");
+  }
+  mRefresh();
 });
+$("mCancel").onclick=function(){mStop=true;};
+$("mSave").onclick=function(){var d=new Date(),p2=function(n){return (n<10?"0":"")+n;};saveFile(mBlob,mUrl,d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+"_Montage.mp4",mSay);};
+$("mGo").addEventListener("click",async function(){
+  if(exporting||mClips.length<2||!HQ_OK)return;
+  var clips=mClips.slice(),f=+$("ofps").value||60,tr=$("mTrans").value,K=clips.length;
+  var W0=clips[0].w,H0=clips[0].h,rv=$("res").value,osc=rv==="orig"?1:Math.min(1,(rv==="720"?720:1080)/Math.min(W0,H0));
+  var w=Math.floor(W0*osc/2)*2,h=Math.floor(H0*osc/2)*2;
+  var cardN=tr==="black1"?f:tr==="black05"?Math.round(f/2):0,fadeN=tr==="fade"?Math.max(2,Math.round(0.3*f)):0;
+  var ns=clips.map(function(c){return Math.max(1,Math.round(c.dur*f));}),total=cardN*(K-1);ns.forEach(function(x){total+=x;});
+  mStop=false;mBlob=null;$("mSave").hidden=true;$("mResult").hidden=true;
+  if(loaded)video.pause();
+  lockUI(true);$("mCancel").hidden=false;$("mProg").hidden=false;$("mProg").value=0;
+  mSay(T("Préparation du montage…"));
+  var ve=null,ae=null,mv=document.createElement("video");
+  mv.muted=true;mv.playsInline=true;mv.setAttribute("playsinline","");mv.preload="auto";
+  mv.style.cssText="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none";document.body.appendChild(mv);
+  function cleanup(){
+    try{if(ve&&ve.state!=="closed")ve.close();}catch(e){}
+    try{if(ae&&ae.state!=="closed")ae.close();}catch(e){}
+    try{mv.removeAttribute("src");mv.load();mv.remove();}catch(e){}
+    $("mCancel").hidden=true;$("mProg").hidden=true;lockUI(false);
+  }
+  try{
+    await loadMuxer();
+    /* Son : chaque video est decodee, mise a la longueur exacte de ses images, puis encodee a la suite. */
+    var achunks=[],akind=null,RATE=48000;
+    try{
+      if(window.AudioEncoder&&window.AudioData){
+        var kinds=[["mp4a.40.2","aac"],["opus","opus"]];
+        for(var ki=0;ki<kinds.length&&!akind;ki++){
+          var ac0={codec:kinds[ki][0],sampleRate:RATE,numberOfChannels:2,bitrate:128000};
+          try{var sp=await AudioEncoder.isConfigSupported(ac0);if(sp&&sp.supported)akind={cfg:ac0,mux:kinds[ki][1]};}catch(e){}
+        }
+      }
+      if(akind){
+        var aErr=null,pos=0,AC=window.AudioContext||window.webkitAudioContext,actx2;
+        try{actx2=new AC({sampleRate:RATE});}catch(e){actx2=new AC();}
+        if(actx2.sampleRate!==RATE)throw new Error("rate");
+        ae=new AudioEncoder({output:function(ch,meta){achunks.push([ch,meta]);},error:function(e){aErr=e;}});
+        ae.configure(akind.cfg);
+        var pushAudio=async function(L,R,len){
+          var blk=1024*32;
+          for(var p=0;p<len&&!aErr;p+=blk){
+            var m=Math.min(blk,len-p),data=new Float32Array(m*2);
+            if(L){var av=Math.max(0,Math.min(m,L.length-p));if(av>0){data.set(L.subarray(p,p+av),0);data.set((R||L).subarray(p,p+av),m);}}
+            var ad=new AudioData({format:"f32-planar",sampleRate:RATE,numberOfFrames:m,numberOfChannels:2,timestamp:Math.round((pos+p)*1e6/RATE),data:data});
+            ae.encode(ad);ad.close();
+            while(ae.encodeQueueSize>8)await sleep(5);
+          }
+          pos+=len;
+        };
+        for(var ci=0;ci<K;ci++){
+          if(mStop)break;
+          mSay(T("Préparation du son : vidéo {0} sur {1}…",ci+1,K));
+          var L=null,R=null;
+          try{if(clips[ci].file.size<600e6){var bufA=await actx2.decodeAudioData(await clips[ci].file.arrayBuffer());L=bufA.getChannelData(0);R=bufA.numberOfChannels>1?bufA.getChannelData(1):null;}}catch(e){L=null;R=null;}
+          await pushAudio(L,R,Math.round(ns[ci]/f*RATE));
+          if(ci<K-1&&cardN)await pushAudio(null,null,Math.round(cardN/f*RATE));
+        }
+        try{actx2.close();}catch(e){}
+        await ae.flush();ae.close();
+        if(aErr||!achunks.length){akind=null;achunks=[];}
+      }
+    }catch(e){akind=null;achunks=[];try{if(ae&&ae.state!=="closed")ae.close();}catch(e2){}}
+    if(mStop){cleanup();mSay(T("Montage arrêté. Rien n'a été créé."));return;}
+    var B=Math.round(Math.max(6e6,Math.min(50e6,w*h*6*(1+f/60)))),lv=avcLevel(w,h,f),list=[];
+    var cands=HQ_CANDS||[{codec:lv},{codec:lv,fr:0},{codec:lv,fr:2},{codec:lv,hw:1},{codec:"avc1.640034"},{codec:"avc1.4d0034"},{codec:lv,bitrate:Math.min(90e6,B*3)},{codec:"vp09.00.40.08",mux:"vp9"},{codec:"vp09.00.40.08",mux:"vp9",fr:0},{codec:"av01.0.08M.08",mux:"av1"}];
+    for(var qi=0;qi<cands.length;qi++){
+      var cd=cands[qi],c={codec:cd.codec,width:w,height:h,bitrate:cd.bitrate||B};
+      if(cd.fr!==0)c.framerate=f*(cd.fr||1);
+      if(cd.hw)c.hardwareAcceleration="prefer-hardware";
+      try{var sup=await VideoEncoder.isConfigSupported(c);if(sup&&sup.supported)list.push({cfg:c,mux:cd.mux||"avc"});}catch(e){}
+    }
+    if(!list.length)throw new Error("encodeur "+w+"x"+h+"@"+f);
+    var ec=document.createElement("canvas");ec.width=w;ec.height=h;var ectx=ec.getContext("2d");
+    var attempt=async function(it,strict){
+      var mopt={target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:it.mux,width:w,height:h,frameRate:f},fastStart:"in-memory",firstTimestampBehavior:"offset"};
+      if(akind)mopt.audio={codec:akind.mux,numberOfChannels:2,sampleRate:RATE};
+      var muxer=new Mp4Muxer.Muxer(mopt),encErr=null,vout=0,needKey=true,gi=0,chk=Math.min(total,Math.max(8,f));
+      ve=new VideoEncoder({output:function(ch,meta){vout++;muxer.addVideoChunk(ch,meta);},error:function(e){encErr=e;}});
+      ve.configure(it.cfg);
+      var put=async function(){
+        if(gi===chk){await ve.flush();needKey=true;if(encErr)throw encErr;if(strict&&vout<gi)return false;}
+        var vf=new VideoFrame(ec,{timestamp:Math.round(gi*1e6/f),duration:Math.round(1e6/f)});
+        ve.encode(vf,{keyFrame:needKey||gi%(2*f)===0});vf.close();needKey=false;gi++;
+        while(ve.encodeQueueSize>3)await sleep(8);
+        $("mProg").value=gi/total;
+        return true;
+      };
+      for(var i=0;i<K;i++){
+        var cl=clips[i],n=ns[i];
+        mv.src=cl.url;mv.load();
+        await new Promise(function(r){if(mv.readyState>=1)r();else{mv.addEventListener("loadedmetadata",r,{once:true});setTimeout(r,6000);}});
+        var k=Math.min(w/cl.w,h/cl.h),dw=cl.w*k,dh=cl.h*k,dx=(w-dw)/2,dy=(h-dh)/2,dmax=cl.dur-0.001;
+        for(var j=0;j<n;j++){
+          if(mStop){try{ve.close();}catch(e){}return "cancel";}
+          if(encErr)throw encErr;
+          await seekVid(mv,Math.min(dmax,j/f+0.001));await nextPaint();
+          ectx.fillStyle="#000";ectx.fillRect(0,0,w,h);ectx.drawImage(mv,dx,dy,dw,dh);
+          if(fadeN){
+            var al=0;
+            if(i>0&&j<fadeN)al=1-j/fadeN;
+            if(i<K-1&&j>=n-fadeN)al=Math.max(al,(j-(n-fadeN)+1)/fadeN);
+            if(al>0){ectx.globalAlpha=Math.min(1,al);ectx.fillRect(0,0,w,h);ectx.globalAlpha=1;}
+          }
+          if(!(await put())){try{ve.close();}catch(e){}return null;}
+          if(j%5===0)mSay(T("Montage en cours : vidéo {0} sur {1}, image {2} sur {3}.",i+1,K,gi,total));
+        }
+        if(i<K-1&&cardN){
+          ectx.fillStyle="#000";ectx.fillRect(0,0,w,h);
+          for(var q=0;q<cardN;q++){
+            if(mStop){try{ve.close();}catch(e){}return "cancel";}
+            if(!(await put())){try{ve.close();}catch(e){}return null;}
+          }
+        }
+      }
+      await ve.flush();ve.close();
+      if(encErr)throw encErr;
+      if(strict&&vout<total)return null;
+      for(var ai=0;ai<achunks.length;ai++)muxer.addAudioChunk(achunks[ai][0],achunks[ai][1]);
+      muxer.finalize();
+      return {buf:muxer.target.buffer,vout:vout,it:it};
+    };
+    var res=null,lastErr=null;
+    for(var a2=0;a2<list.length&&!res;a2++){
+      try{res=await attempt(list[a2],true);}catch(e){lastErr=e;res=null;try{if(ve&&ve.state!=="closed")ve.close();}catch(e2){}}
+    }
+    if(!res){if(lastErr&&list.length===1)throw lastErr;res=await attempt(list[0],false);}
+    if(res==="cancel"){cleanup();mSay(T("Montage arrêté. Rien n'a été créé."));return;}
+    mBlob=new Blob([res.buf],{type:"video/mp4"});
+    if(mUrl)URL.revokeObjectURL(mUrl);
+    mUrl=URL.createObjectURL(mBlob);
+    cleanup();
+    $("mResult").src=mUrl;$("mResult").hidden=false;$("mSave").hidden=false;
+    mSay(T("Montage prêt ({0} Mo, {1} × {2}, {3} images/s, durée {4}). Vérifiez-le puis enregistrez-le.",num((mBlob.size/1048576).toFixed(1)),w,h,f,fmt(total/f).replace(/\.\d+$/,""))+(res.vout<total?T(" Attention : l'encodeur de ce navigateur a perdu {0} images sur {1}, la vidéo peut saccader. Exportez plutôt depuis Chrome ou Edge.",total-res.vout,total):"")+(!akind?T(" Le son n'a pas pu être ajouté sur ce navigateur."):"")+(res.it.mux!=="avc"||(akind&&akind.mux!=="aac")?T(" Ce fichier utilise un format (VP9, AV1 ou Opus) que YouTube, Chrome, Firefox et VLC lisent, mais pas toujours l'iPhone ni QuickTime. Pour un MP4 lisible partout, exportez depuis Chrome ou Edge."):""),res.vout<total?"err":"ok");
+  }catch(err){
+    cleanup();
+    mSay(T("Le montage n'a pas abouti ({0}).",String(err&&(err.message||err.name)||err).slice(0,120)),"err");
+  }
+});
+mRefresh();
+
+/* ---------- Styles enregistres et apercu ---------- */
+var STYLE_KEYS=["color","width","glow","head","smooth","speed","ease","fade","hold"];
+function stylePick(){var o={};STYLE_KEYS.forEach(function(k){o[k]=style[k];});return o;}
+function syncStyleUI(){
+  document.querySelectorAll("input[name=col]").forEach(function(r){r.checked=r.value===style.color;});
+  $("width").value=style.width;$("glow").value=style.glow;$("smooth").value=style.smooth;
+  $("tspeed").value=style.speed;$("tspeedV").textContent=Math.round(style.speed*100)+" %";
+  $("ease").value=style.ease;$("easeV").textContent=Math.round(style.ease*100)+" %";
+  $("fade").value=style.fade;$("hold").value=style.hold;$("head").checked=!!style.head;
+  holdUI();
+}
+function styleApply(o){
+  STYLE_KEYS.forEach(function(k){if(o&&o[k]!==undefined&&typeof o[k]===typeof style[k])style[k]=o[k];});
+  syncStyleUI();dirty=true;
+}
+function styleRemember(){try{localStorage.setItem("traceur.lastStyle",JSON.stringify(stylePick()));}catch(e){}}
+function stylesGet(){try{var a=JSON.parse(localStorage.getItem("traceur.styles")||"[]");return Array.isArray(a)?a.filter(function(x){return x&&typeof x.name==="string";}):[];}catch(e){return [];}}
+function stylesSet(a){try{localStorage.setItem("traceur.styles",JSON.stringify(a));}catch(e){}}
+function stylesDraw(selName){
+  var sel=$("styleSel"),a=stylesGet();
+  while(sel.options.length>1)sel.remove(1);
+  a.forEach(function(x){var o=document.createElement("option");o.value=x.name;o.textContent=x.name;sel.appendChild(o);});
+  sel.value=selName&&a.some(function(x){return x.name===selName;})?selName:"";
+  $("styleDel").disabled=!sel.value;
+}
+$("styleSel").addEventListener("change",function(){
+  var n=$("styleSel").value,f=stylesGet().filter(function(x){return x.name===n;})[0];
+  if(f){styleApply(f);styleRemember();}
+  $("styleDel").disabled=!n;
+});
+$("styleSave").onclick=function(){$("styleNameRow").hidden=false;$("styleName").value=$("styleSel").value||"";$("styleName").focus();};
+function styleSaveNow(){
+  var n=$("styleName").value.trim();if(!n)return;
+  var a=stylesGet().filter(function(x){return x.name!==n;}),o=stylePick();o.name=n;a.push(o);
+  stylesSet(a);stylesDraw(n);$("styleNameRow").hidden=true;
+}
+$("styleOk").onclick=styleSaveNow;
+$("styleName").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();styleSaveNow();}});
+$("styleDel").onclick=function(){var n=$("styleSel").value;if(!n)return;stylesSet(stylesGet().filter(function(x){return x.name!==n;}));stylesDraw("");};
+["input","change"].forEach(function(ev){
+  [$("styleCard"),$("smooth")].forEach(function(el){el.addEventListener(ev,function(e){
+    var id=e.target.id;if(id==="styleSel"||id==="styleName")return;
+    setTimeout(function(){styleRemember();if(ev==="change"&&$("styleSel").value){$("styleSel").value="";$("styleDel").disabled=true;}},0);
+  });});
+});
+try{styleApply(JSON.parse(localStorage.getItem("traceur.lastStyle")||"null"));}catch(e){}
+stylesDraw("");
+var prevC=$("stylePrev"),pctx=prevC.getContext("2d");
+function prevLoop(ts){
+  if(prevC.offsetParent!==null){
+    var st=demoStyle(0.5),per=fadeEnd(demoPts,st)+0.8,tt=reduce?traceEnd(demoPts,st)*0.75:(ts/1000)%per;
+    pctx.setTransform(0.5,0,0,0.5,0,0);drawScene(pctx,tt,st);
+  }
+  requestAnimationFrame(prevLoop);
+}
+requestAnimationFrame(prevLoop);
+
+/* ---------- Onglets ---------- */
+document.querySelectorAll(".tabs button").forEach(function(bt){
+  bt.addEventListener("click",function(){
+    var id=bt.getAttribute("data-tab");
+    document.querySelectorAll(".tabs button").forEach(function(o){var on=o===bt;o.classList.toggle("on",on);o.setAttribute("aria-selected",on?"true":"false");});
+    document.querySelectorAll("[data-panel]").forEach(function(pn){pn.hidden=pn.getAttribute("data-panel")!==id;});
+  });
+});
+
+/* ---------- Tutoriel ---------- */
+var TOUR=[["Bienvenue", "Cet outil dessine le tracé de la balle sur vos vidéos de golf, comme à la télévision. Commencez par charger une vidéo filmée sur trépied. Elle reste sur votre appareil.", "@start", null], ["Se déplacer dans la vidéo", "Faites glisser la barre de temps, ou avancez image par image avec les boutons −1 et +1. Trouvez l'image où le club touche la balle.", ".transport", null], ["Placer 5 points", "L'outil vous guide : départ, montée, sommet, descente, arrivée. À chaque étape, avancez la vidéo puis touchez la balle. La consigne s'affiche au-dessus de la vidéo.", "#steps", "trace"], ["Corriger un point", "Raté ? Retouchez la balle sur la même image : le point se déplace. Gardez le doigt ou la souris appuyé pour viser avec la loupe. Le bouton Annuler défait le dernier geste.", ".stagebar", null], ["Voir le tracé", "Le tracé reste masqué en pause pour laisser voir la balle. Appuyez sur Lecture pour le voir s'animer.", "#play", null], ["Régler le style", "Couleur, épaisseur, vitesse du tracé, ralenti après le sommet et façon dont le trait s'efface. Tout se règle en direct.", "#styleCard", "trace"], ["Balle difficile à voir ?", "Dépliez les Aides : surlignage de la balle en rose, suivi automatique, et suivi du zoom si la caméra bouge pendant le coup.", ".aids", "trace"], ["Ajouter le bandeau de score", "Dans l'onglet Bandeau, cochez l'affichage puis remplissez joueur, score, trou, par, distance et club. Quatre couleurs au choix.", "[data-panel=score]", "score"], ["Raccourcir la vidéo", "Placez-vous au bon instant, puis coupez le début ou la fin. Seule la partie gardée sera exportée.", ".trimrow", null], ["Exporter", "Dans l'onglet Exporter, créez la vidéo puis enregistrez-la. Pour un résultat fluide et lisible partout, utilisez Chrome ou Edge sur ordinateur.", "[data-panel=export]", "export"], ["Assembler plusieurs vidéos", "Dans l'onglet Montage, ajoutez vos vidéos exportées, rangez-les dans l'ordre avec les flèches et choisissez la transition. L'outil en fait une seule vidéo.", "[data-panel=montage]", "montage"]],tourI=-1;
+function tourShow(i){
+  tourI=Math.max(0,Math.min(TOUR.length-1,i));
+  var st=TOUR[tourI];
+  document.querySelectorAll(".tourhl").forEach(function(el){el.classList.remove("tourhl");});
+  $("tour").hidden=false;document.body.classList.add("touring");
+  $("tourN").textContent=T("Étape {0} sur {1}",tourI+1,TOUR.length);
+  $("tourT").textContent=T(st[0]);$("tourX").textContent=T(st[1]);
+  $("tourPrev").disabled=tourI===0;
+  $("tourNext").textContent=T(tourI===TOUR.length-1?"Terminer":"Suivant");
+  if(st[3]){var tb=document.querySelector('.tabs button[data-tab="'+st[3]+'"]');if(tb)tb.click();}
+  var el=document.querySelector(st[2]==="@start"?(loaded?"#stage":"#drop"):st[2]);
+  if(el&&el.offsetParent!==null){
+    el.classList.add("tourhl");
+    try{el.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});}catch(e){}
+  }
+}
+function tourEnd(){
+  tourI=-1;$("tour").hidden=true;document.body.classList.remove("touring");
+  document.querySelectorAll(".tourhl").forEach(function(el){el.classList.remove("tourhl");});
+  try{localStorage.setItem("traceur.tour","1");}catch(e){}
+}
+$("tourBtn").onclick=function(){tourShow(0);};
+$("tourPrev").onclick=function(){tourShow(tourI-1);};
+$("tourNext").onclick=function(){if(tourI>=TOUR.length-1)tourEnd();else tourShow(tourI+1);};
+$("tourClose").onclick=tourEnd;
+
 /* ---------- Langue ---------- */
 $("lang").value=LANG;
 $("lang").addEventListener("change",function(e){
   LANG=e.target.value==="en"?"en":"fr";
   try{localStorage.setItem("traceur.lang",LANG);}catch(err){}
-  hintMsg="";applyLang();holdUI();
+  hintMsg="";applyLang();holdUI();nameUI();
   $("play").textContent=video.paused?T("Lecture"):"Pause";
   if(loaded)refresh();
+  mRefresh();
+  if(tourI>=0)tourShow(tourI);
 });
-applyLang();holdUI();
+applyLang();holdUI();nameUI();
+var seenTour=false;try{seenTour=localStorage.getItem("traceur.tour")==="1";}catch(e){}
+if(!seenTour)tourShow(0);
 })();
 </script>
 </body>
