@@ -45,7 +45,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;padding:20p
 @media (max-width:920px){main{grid-template-columns:minmax(0,1fr);padding:16px}}
 </style>
 <header>
-  <h1>Traceur <span>de balle</span> <small id="ver">v27</small></h1>
+  <h1>Traceur <span>de balle</span> <small id="ver">v28</small></h1>
   <div class="hright">
     <select id="lang" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option></select>
     <label class="btn" for="file" id="changeBtn" hidden>Changer de vidéo</label>
@@ -352,6 +352,7 @@ Object.assign(EN,{"Résolution": "Resolution", "1080p (recommandé)": "1080p (re
 Object.assign(EN,{"Couleur du joueur": "Player colour"});
 Object.assign(EN,{"L'export fluide n'a pas abouti sur ce navigateur ({0}). Envoyez ce message à la personne qui maintient l'outil. En attendant, l'export rapide reste possible, mais il peut saccader.": "The smooth export did not succeed on this browser ({0}). Send this message to whoever maintains the tool. Meanwhile the fast export still works, but it may stutter.", " Export fluide.": " Smooth export.", " Export rapide en temps réel : il peut saccader. Pour une vidéo fluide, choisissez Fluide dans le menu Qualité.": " Fast real-time export: it may stutter. For a smooth video, choose Smooth in the Quality menu.", "Ce navigateur ne permet pas l'export fluide : seul l'export rapide est disponible, et il peut saccader. Pour une vidéo fluide, ouvrez l'outil dans Chrome ou Edge sur ordinateur, ou dans Safari à jour.": "This browser cannot do the smooth export: only the fast export is available, and it may stutter. For a smooth video, open the tool in Chrome or Edge on a computer, or in an up-to-date Safari."});
 Object.assign(EN,{" Ce fichier utilise un format (VP9, AV1 ou Opus) que YouTube, Chrome, Firefox et VLC lisent, mais pas toujours l'iPhone ni QuickTime. Pour un MP4 lisible partout, exportez depuis Chrome ou Edge.": " This file uses a format (VP9, AV1 or Opus) that YouTube, Chrome, Firefox and VLC can play, but not always iPhone or QuickTime. For an MP4 that plays everywhere, export from Chrome or Edge.", " Attention : l'encodeur de ce navigateur a perdu {0} images sur {1}, la vidéo peut saccader. Exportez plutôt depuis Chrome ou Edge.": " Warning: this browser's encoder lost {0} of {1} frames, the video may stutter. Export from Chrome or Edge instead.", "Test de l'encodeur vidéo de ce navigateur…": "Testing this browser's video encoder…", " Le son n'a pas pu être ajouté sur ce navigateur.": " The sound could not be added on this browser."});
+Object.assign(EN,{"Cet encodeur perd des images. Essai d'un autre réglage ({0} sur {1})…": "This encoder loses frames. Trying another setting ({0} of {1})…"});
 var REV={};Object.keys(EN).forEach(function(k){if(k.indexOf("{0}")<0&&REV[EN[k]]===undefined)REV[EN[k]]=k;});
 var LANG="fr";
 try{LANG=localStorage.getItem("traceur.lang")||((navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en");}catch(e){}
@@ -1310,30 +1311,6 @@ async function prepAudio(){
   }
   return null;
 }
-/* Certains encodeurs (H.264 de Firefox) sautent des images pour tenir le debit. On essaie chaque reglage sur
-   quelques vraies images et on ne garde que celui qui rend autant d'images qu'on lui en donne. */
-async function grabProbe(w,h,t0,f,dmax){
-  var cv=document.createElement("canvas");cv.width=w;cv.height=h;var cx=cv.getContext("2d"),out=[];
-  for(var j=0;j<8;j++){
-    await seekFrame(Math.min(dmax,t0+j/f+0.001));
-    cx.drawImage(video,0,0,w,h);
-    out.push(await createImageBitmap(cv));
-  }
-  return out;
-}
-async function probeEncoder(c,frames,f){
-  var out=0,err=null,enc=null;
-  try{
-    enc=new VideoEncoder({output:function(){out++;},error:function(e){err=e;}});
-    enc.configure(c);
-    for(var j=0;j<frames.length;j++){
-      var vf=new VideoFrame(frames[j],{timestamp:Math.round(j*1e6/f),duration:Math.round(1e6/f)});
-      enc.encode(vf,{keyFrame:j===0});vf.close();
-    }
-    await enc.flush();enc.close();
-    return !err&&out===frames.length;
-  }catch(e){try{if(enc&&enc.state!=="closed")enc.close();}catch(e2){}return false;}
-}
 async function exportHQ(){
   var W=video.videoWidth,H=video.videoHeight,rg=exportRange(),t0=rg[0],t1=rg[1],f=outFps();
   cancelled=false;resultBlob=null;
@@ -1343,27 +1320,10 @@ async function exportHQ(){
   setExporting(true);$("prog").value=0;
   $("cancel").onclick=function(){cancelled=true;};
   setStatus(T("Préparation de l'export…"));
-  var ve=null,ae=null,noSound=false;
+  var ve=null,ae=null;
   try{
     await loadMuxer();
-    var cfg=null,vmux="avc",w=0,h=0,osc=outScale(),sizes=[osc,Math.min(osc,1080/Math.min(W,H)),Math.min(osc,720/Math.min(W,H))],dmax0=(video.duration||t1)-0.001;
-    setStatus(T("Test de l'encodeur vidéo de ce navigateur…"));
-    for(var q=0;q<sizes.length&&!cfg;q++){
-      if(sizes[q]>1||(q>0&&sizes[q]>=sizes[q-1]))continue;
-      w=Math.floor(W*sizes[q]/2)*2;h=Math.floor(H*sizes[q]/2)*2;
-      var B=Math.round(Math.max(6e6,Math.min(50e6,w*h*6*(1+f/60)))),lv=avcLevel(w,h,f),probe=null;
-      var cands=HQ_CANDS||[{codec:lv},{codec:lv,hw:1},{codec:"avc1.640034"},{codec:"avc1.4d0034"},{codec:lv,bitrate:Math.min(90e6,B*3)},{codec:"vp09.00.40.08",mux:"vp9"},{codec:"av01.0.08M.08",mux:"av1"}];
-      for(var ci=0;ci<cands.length&&!cfg;ci++){
-        var cd=cands[ci],c={codec:cd.codec,width:w,height:h,bitrate:cd.bitrate||B,framerate:f},okc=false;
-        if(cd.hw)c.hardwareAcceleration="prefer-hardware";
-        try{var sup=await VideoEncoder.isConfigSupported(c);okc=!!(sup&&sup.supported);}catch(e){}
-        if(!okc)continue;
-        if(!probe)probe=await grabProbe(w,h,t0,f,dmax0);
-        if(await probeEncoder(c,probe,f)){cfg=c;vmux=cd.mux||"avc";}
-      }
-      if(probe)probe.forEach(function(bm){try{bm.close();}catch(e){}});
-    }
-    if(!cfg)throw new Error("encodeur "+W+"x"+H+"@"+f);
+    var n=Math.max(1,Math.round((t1-t0)*f)),dmax=(video.duration||t1)-0.001;
     /* Le son est encode d'abord, a part : s'il echoue, la video sort quand meme, sans piste audio. */
     var audio=null,achunks=[];
     try{
@@ -1384,42 +1344,75 @@ async function exportHQ(){
         if(aErr||!achunks.length)audio=null;
       }
     }catch(e){audio=null;achunks=[];try{if(ae&&ae.state!=="closed")ae.close();}catch(e2){}}
-    noSound=!audio;
-    var mopt={target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:vmux,width:w,height:h,frameRate:f},fastStart:"in-memory",firstTimestampBehavior:"offset"};
-    if(audio)mopt.audio={codec:audio.mux,numberOfChannels:audio.ch,sampleRate:audio.rate};
-    var muxer=new Mp4Muxer.Muxer(mopt),encErr=null;
-    var vout=0;
-    ve=new VideoEncoder({output:function(ch,meta){vout++;muxer.addVideoChunk(ch,meta);},error:function(e){encErr=e;}});
-    ve.configure(cfg);
-    var ec=document.createElement("canvas");ec.width=w;ec.height=h;
-    var ectx=ec.getContext("2d"),kx=w/W,ky=h/H,est=Object.assign({},style,{bs:kx});
-    var n=Math.max(1,Math.round((t1-t0)*f)),dmax=(video.duration||t1)-0.001;
-    for(var i=0;i<n;i++){
-      if(cancelled)break;
-      if(encErr)throw encErr;
-      var t=t0+i/f;
-      await seekFrame(Math.min(dmax,t+0.001));
-      ectx.setTransform(1,0,0,1,0,0);ectx.drawImage(video,0,0,w,h);
-      ectx.setTransform(kx,0,0,ky,0,0);
-      drawTracer(ectx,pts,t,H,est);drawBoard(ectx,W,H,style.color);
-      var vf=new VideoFrame(ec,{timestamp:Math.round(i*1e6/f),duration:Math.round(1e6/f)});
-      ve.encode(vf,{keyFrame:i%(2*f)===0});vf.close();
-      while(ve.encodeQueueSize>3)await sleep(8);
-      $("prog").value=(i+1)/n;
-      if(i%5===0)setStatus(T("Création image par image : {0} sur {1}. Gardez cette page ouverte.",i+1,n));
+    /* Liste des reglages d'encodeur acceptes par ce navigateur, du plus compatible au moins compatible. */
+    var list=[],osc=outScale(),sizes=[osc,Math.min(osc,1080/Math.min(W,H)),Math.min(osc,720/Math.min(W,H))];
+    for(var q=0;q<sizes.length&&!list.length;q++){
+      if(sizes[q]>1||(q>0&&sizes[q]>=sizes[q-1]))continue;
+      var w=Math.floor(W*sizes[q]/2)*2,h=Math.floor(H*sizes[q]/2)*2;
+      var B=Math.round(Math.max(6e6,Math.min(50e6,w*h*6*(1+f/60)))),lv=avcLevel(w,h,f);
+      var cands=HQ_CANDS||[{codec:lv},{codec:lv,fr:0},{codec:lv,fr:2},{codec:lv,hw:1},{codec:"avc1.640034"},{codec:"avc1.4d0034"},{codec:lv,bitrate:Math.min(90e6,B*3)},{codec:"vp09.00.40.08",mux:"vp9"},{codec:"vp09.00.40.08",mux:"vp9",fr:0},{codec:"av01.0.08M.08",mux:"av1"}];
+      for(var ci=0;ci<cands.length;ci++){
+        var cd=cands[ci],c={codec:cd.codec,width:w,height:h,bitrate:cd.bitrate||B};
+        if(cd.fr!==0)c.framerate=f*(cd.fr||1);
+        if(cd.hw)c.hardwareAcceleration="prefer-hardware";
+        try{var sup=await VideoEncoder.isConfigSupported(c);if(sup&&sup.supported)list.push({cfg:c,mux:cd.mux||"avc",w:w,h:h});}catch(e){}
+      }
     }
-    if(cancelled){try{ve.close();}catch(e){}setExporting(false);goTo(back);setStatus(T("Export arrêté. Rien n'a été créé."));return;}
-    await ve.flush();ve.close();
-    if(encErr)throw encErr;
-    for(var ai=0;ai<achunks.length;ai++)muxer.addAudioChunk(achunks[ai][0],achunks[ai][1]);
-    muxer.finalize();
+    if(!list.length)throw new Error("encodeur "+W+"x"+H+"@"+f);
+    /* Un essai complet avec un reglage. strict : on verifie apres une seconde, puis a la fin, que l'encodeur
+       a rendu autant d'images qu'on lui en a donne ; sinon on abandonne cet essai (retour null). */
+    async function attempt(it,strict){
+      var w=it.w,h=it.h,mopt={target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:it.mux,width:w,height:h,frameRate:f},fastStart:"in-memory",firstTimestampBehavior:"offset"};
+      if(audio)mopt.audio={codec:audio.mux,numberOfChannels:audio.ch,sampleRate:audio.rate};
+      var muxer=new Mp4Muxer.Muxer(mopt),encErr=null,vout=0,needKey=true,chk=Math.min(n,Math.max(8,f));
+      ve=new VideoEncoder({output:function(ch,meta){vout++;muxer.addVideoChunk(ch,meta);},error:function(e){encErr=e;}});
+      ve.configure(it.cfg);
+      var ec=document.createElement("canvas");ec.width=w;ec.height=h;
+      var ectx=ec.getContext("2d"),kx=w/W,ky=h/H,est=Object.assign({},style,{bs:kx});
+      for(var i=0;i<n;i++){
+        if(cancelled){try{ve.close();}catch(e){}return "cancel";}
+        if(encErr)throw encErr;
+        if(i===chk){
+          await ve.flush();needKey=true;
+          if(encErr)throw encErr;
+          if(strict&&vout<i){try{ve.close();}catch(e){}return null;}
+        }
+        var t=t0+i/f;
+        await seekFrame(Math.min(dmax,t+0.001));
+        ectx.setTransform(1,0,0,1,0,0);ectx.drawImage(video,0,0,w,h);
+        ectx.setTransform(kx,0,0,ky,0,0);
+        drawTracer(ectx,pts,t,H,est);drawBoard(ectx,W,H,style.color);
+        var vf=new VideoFrame(ec,{timestamp:Math.round(i*1e6/f),duration:Math.round(1e6/f)});
+        ve.encode(vf,{keyFrame:needKey||i%(2*f)===0});vf.close();needKey=false;
+        while(ve.encodeQueueSize>3)await sleep(8);
+        $("prog").value=(i+1)/n;
+        if(i%5===0)setStatus(T("Création image par image : {0} sur {1}. Gardez cette page ouverte.",i+1,n));
+      }
+      await ve.flush();ve.close();
+      if(encErr)throw encErr;
+      if(strict&&vout<n)return null;
+      for(var ai=0;ai<achunks.length;ai++)muxer.addAudioChunk(achunks[ai][0],achunks[ai][1]);
+      muxer.finalize();
+      return {buf:muxer.target.buffer,vout:vout,it:it};
+    }
+    var res=null,lastErr=null;
+    for(var k=0;k<list.length&&!res;k++){
+      if(k>0)setStatus(T("Cet encodeur perd des images. Essai d'un autre réglage ({0} sur {1})…",k+1,list.length));
+      try{res=await attempt(list[k],true);}catch(e){lastErr=e;res=null;try{if(ve&&ve.state!=="closed")ve.close();}catch(e2){}}
+    }
+    if(!res){
+      if(lastErr&&list.length===1)throw lastErr;
+      res=await attempt(list[0],false);
+    }
+    if(res==="cancel"){setExporting(false);goTo(back);setStatus(T("Export arrêté. Rien n'a été créé."));return;}
+    var vout=res.vout,vmux=res.it.mux;
     resultExt="mp4";
-    resultBlob=new Blob([muxer.target.buffer],{type:"video/mp4"});
+    resultBlob=new Blob([res.buf],{type:"video/mp4"});
     if(resultUrl)URL.revokeObjectURL(resultUrl);
     resultUrl=URL.createObjectURL(resultBlob);
     setExporting(false);goTo(back);
     $("result").src=resultUrl;$("result").hidden=false;$("save").hidden=false;
-    setStatus(T("Vidéo prête ({0} Mo, format {1}). Vérifiez-la puis enregistrez-la.",num((resultBlob.size/1048576).toFixed(1)),"MP4")+T(" Sortie : {0} × {1}, {2} images/s.",w,h,f)+T(" Export fluide.")+(vout<n?T(" Attention : l'encodeur de ce navigateur a perdu {0} images sur {1}, la vidéo peut saccader. Exportez plutôt depuis Chrome ou Edge.",n-vout,n):"")+(noSound?T(" Le son n'a pas pu être ajouté sur ce navigateur."):"")+(vmux!=="avc"||(audio&&audio.mux!=="aac")?T(" Ce fichier utilise un format (VP9, AV1 ou Opus) que YouTube, Chrome, Firefox et VLC lisent, mais pas toujours l'iPhone ni QuickTime. Pour un MP4 lisible partout, exportez depuis Chrome ou Edge."):""),vout<n?"err":"ok");
+    setStatus(T("Vidéo prête ({0} Mo, format {1}). Vérifiez-la puis enregistrez-la.",num((resultBlob.size/1048576).toFixed(1)),"MP4")+T(" Sortie : {0} × {1}, {2} images/s.",res.it.w,res.it.h,f)+T(" Export fluide.")+(vout<n?T(" Attention : l'encodeur de ce navigateur a perdu {0} images sur {1}, la vidéo peut saccader. Exportez plutôt depuis Chrome ou Edge.",n-vout,n):"")+(!audio?T(" Le son n'a pas pu être ajouté sur ce navigateur."):"")+(vmux!=="avc"||(audio&&audio.mux!=="aac")?T(" Ce fichier utilise un format (VP9, AV1 ou Opus) que YouTube, Chrome, Firefox et VLC lisent, mais pas toujours l'iPhone ni QuickTime. Pour un MP4 lisible partout, exportez depuis Chrome ou Edge."):""),vout<n?"err":"ok");
   }catch(err){
     try{if(ve&&ve.state!=="closed")ve.close();}catch(e){}
     try{if(ae&&ae.state!=="closed")ae.close();}catch(e){}
