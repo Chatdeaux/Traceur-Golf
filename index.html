@@ -97,6 +97,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;padding:20p
 #marks button.sel{background:#fff;border-color:var(--accent)}
 #seek{width:100%;margin:0;accent-color:var(--accent)}
 .hint{color:var(--muted);font-size:14px;margin:0}
+#keepTrack{height:4px;background:var(--line);border-radius:2px;margin:6px 8px 0}
+#keep{height:100%;background:var(--ok);border-radius:2px;width:100%}
+.trimrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 kbd{background:#222e3a;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-family:inherit;font-size:13px}
 </style>
 <div id="work" hidden>
@@ -112,6 +115,7 @@ kbd{background:#222e3a;border:1px solid var(--line);border-radius:4px;padding:0 
   <div class="timeline">
     <div id="marks"></div>
     <input type="range" id="seek" min="0" max="1" step="0.001" value="0" aria-label="Position dans la vidéo">
+    <div id="keepTrack"><div id="keep"></div></div>
   </div>
   <div class="transport">
     <button class="btn" id="b0" title="Revenir au début de la vidéo">Début</button>
@@ -129,6 +133,12 @@ kbd{background:#222e3a;border:1px solid var(--line);border-radius:4px;padding:0 
       <select id="fps"><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option><option>120</option><option>240</option></select>
     </label>
   </div>
+  <div class="trimrow">
+    <button class="btn" id="trimA">Couper le début ici</button>
+    <button class="btn" id="trimB">Couper la fin ici</button>
+    <button class="btn" id="trimR" disabled>Annuler les coupes</button>
+  </div>
+  <p class="hint" id="trimInfo"></p>
   <p class="hint">Clavier : <kbd>Espace</kbd> lecture, <kbd>←</kbd> <kbd>→</kbd> image par image (avec <kbd>Maj</kbd> : 10 images), <kbd>Home</kbd> revient au départ, <kbd>Suppr</kbd> efface le point choisi, <kbd>Ctrl</kbd>+<kbd>Z</kbd> annule.</p>
 </div>
 </section>
@@ -287,7 +297,7 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
     <h2><b>4</b>Exporter</h2>
     <label class="field" for="range">Partie à exporter
       <select id="range">
-        <option value="all">Vidéo entière</option>
+        <option value="all">Vidéo gardée (entre les coupes)</option>
         <option value="shot">Seulement le coup (1,5 s avant, 3 s après)</option>
       </select>
     </label>
@@ -309,6 +319,7 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
 var $=function(id){return document.getElementById(id)};
 var CAM_TXT=$("camStatus").textContent;
 var EN={"Traceur": "Ball", "de balle": "tracer", "Changer de vidéo": "Change video", "Déposez votre vidéo ici": "Drop your video here", "MP4, MOV ou WebM, filmée sur trépied. La vidéo reste sur votre appareil, rien n'est envoyé en ligne.": "MP4, MOV or WebM, filmed on a tripod. The video stays on your device, nothing is uploaded.", "Choisir une vidéo": "Choose a video", "Exemple de rendu": "Sample result", "Annuler": "Undo", "Début": "Start", "Lecture": "Play", "Vitesse": "Speed", "Images/s": "Frames/s", "Clavier :": "Keyboard:", "Espace": "Space", "lecture,": "play or pause,", "image par image (avec": "frame by frame (with", "Maj": "Shift", ": 10 images),": ": 10 frames),", "revient au départ,": "returns to the start,", "Suppr": "Del", "efface le point choisi,": "deletes the selected point,", "annule.": "undoes.", "Placer les points": "Place the points", "Méthode": "Method", "Guidée : 5 points (recommandé)": "Guided: 5 points (recommended)", "Libre : autant de points que voulu": "Free: as many points as you like", "Allez à l'image de l'impact et cliquez sur la balle.": "Go to the impact frame and click the ball.", "Avancez de quelques images, cliquez de nouveau sur la balle.": "Move a few frames forward, then click the ball again.", "Répétez jusqu'à l'atterrissage. Cinq à huit points suffisent, dont un au sommet.": "Repeat until landing. Five to eight points are enough, including one at the apex.", "Le tracé reste masqué tant que la vidéo est en pause, pour laisser voir la balle. Lancez la lecture pour le voir. La loupe aide à viser.": "The trace stays hidden while the video is paused, so you can see the ball. Press play to see it. The magnifier helps you aim.", "Révéler la balle (surligne en rose ce qui bouge)": "Reveal the ball (highlights what moves in pink)", "Compare l'image avec la précédente et la suivante : une balle en vol apparaît comme un petit point rose, même quand on la devine à peine. Un clic simple à côté d'un point rose se cale dessus.": "Compares the frame with the previous and next ones: a ball in flight shows up as a small pink dot, even when you can barely make it out. A single click next to a pink dot snaps onto it.", "Suivi automatique (essai)": "Automatic tracking (beta)", "Arrêter le suivi": "Stop tracking", "Placez les deux premiers points (Départ et Montée), puis lancez le suivi : l'outil cherche la balle image par image et place les points suivants. Ça marche quand la balle se détache nettement du fond.": "Place the first two points (Start and Climb), then run the tracking: the tool looks for the ball frame by frame and places the following points. It works when the ball stands out clearly from the background.", "Suivre le zoom de la caméra": "Track the camera zoom", "Arrêter l'analyse": "Stop analysis", "Accrocher le tracé au décor": "Pin the trace to the scenery", "Si vous zoomez ou bougez la caméra pendant le coup, lancez cette analyse. Le tracé reste alors accroché au paysage : il s'agrandit avec le zoom et peut sortir du cadre.": "If you zoom or move the camera during the shot, run this analysis. The trace then stays pinned to the landscape: it grows with the zoom and can leave the frame.", "Lissage de la courbe": "Curve smoothing", "À gauche, la courbe passe exactement par vos points. À droite, elle est lissée et peut s'en écarter un peu.": "On the left, the curve goes exactly through your points. On the right, it is smoothed and may drift from them a little.", "Aucun point placé": "No point placed", "Supprimer le point": "Delete point", "Tout effacer": "Clear all", "Style du tracé": "Trace style", "Épaisseur": "Thickness", "Halo lumineux": "Glow", "Vitesse du tracé :": "Trace speed:", "À 100 %, le tracé colle à la balle. En dessous, il se dessine plus lentement et finit après l'atterrissage.": "At 100%, the trace sticks to the ball. Below that, it draws more slowly and finishes after landing.", "Ralenti après le sommet :": "Slowdown after the apex:", "À 0 %, le tracé garde le rythme de vos points. Plus haut, il ralentit de plus en plus entre le sommet et l'arrivée.": "At 0%, the trace keeps the pace of your points. Higher, it slows down more and more between the apex and landing.", "Fin du tracé": "End of the trace", "S'efface dès le sommet": "Erases from the apex", "S'efface après l'arrivée": "Erases after landing", "Traînée qui suit la balle": "Trail following the ball", "Reste affiché": "Stays on screen", "Voir le tracé quand la vidéo est en pause": "Show the trace while the video is paused", "Point lumineux en tête du tracé": "Bright dot at the head of the trace", "Bandeau de score": "Score banner", "Afficher le bandeau sur la vidéo": "Show the banner on the video", "Joueur": "Player", "Trou": "Hole", "Coup n°": "Shot no.", "Unité": "Unit", "Mètres": "Metres", "En haut à droite": "Top right", "En haut à gauche": "Top left", "En bas à droite": "Bottom right", "En bas à gauche": "Bottom left", "Taille": "Size", "Les champs vides ne s'affichent pas. Vos saisies sont gardées dans ce navigateur pour la vidéo suivante.": "Empty fields are not shown. Your entries are kept in this browser for the next video.", "Exporter": "Export", "Partie à exporter": "Part to export", "Vidéo entière": "Whole video", "Seulement le coup (1,5 s avant, 3 s après)": "Only the shot (1.5 s before, 3 s after)", "Créer la vidéo": "Create the video", "Arrêter": "Stop", "L'export rejoue la vidéo en temps réel avec le son. Gardez cette page au premier plan pendant ce temps.": "The export replays the video in real time with sound. Keep this page in the foreground meanwhile.", "Enregistrer la vidéo": "Save the video", "Exemple de tracé animé sur un parcours dessiné": "Sample animated trace over a drawn golf course", "Position dans la vidéo": "Position in the video", "Revenir au début de la vidéo": "Back to the start of the video", "Reculer de 10 images": "Back 10 frames", "Reculer d'une image": "Back one frame", "Avancer d'une image": "Forward one frame", "Avancer de 10 images": "Forward 10 frames", "Couleur du tracé": "Trace colour", "Rouge": "Red", "Jaune": "Yellow", "Bleu": "Blue", "Rose": "Pink", "Blanc": "White", "Nom": "Name", "Fer 6": "6 iron", "Langue": "Language", "Départ": "Start point", "Montée": "Climb", "Sommet": "Apex", "Descente": "Descent", "Arrivée": "Landing", "Allez à l'image de l'impact, puis cliquez sur la balle.": "Go to the impact frame, then click the ball.", "Avancez la vidéo jusqu'à mi-montée, puis cliquez sur la balle.": "Move the video to mid-climb, then click the ball.", "Avancez jusqu'au point le plus haut, puis cliquez sur la balle.": "Move to the highest point, then click the ball.", "Avancez jusqu'à mi-descente, puis cliquez sur la balle.": "Move to mid-descent, then click the ball.", "Avancez jusqu'à l'atterrissage, ou la dernière image où la balle se voit, puis cliquez dessus.": "Move to the landing, or the last frame where the ball is visible, then click it.", "Ce fichier ne peut pas être lu par votre navigateur. Convertissez-le en MP4 (H.264), ou essayez avec Chrome ou Safari, puis rechargez-le.": "Your browser cannot play this file. Convert it to MP4 (H.264), or try Chrome or Safari, then load it again.", "{0} à {1}": "{0} at {1}", "Point {0}": "Point {0}", "{0} points sur 5 placés": "{0} of 5 points placed", "{0} point sur 5 placé": "{0} of 5 points placed", "1 point placé, il en faut au moins 2": "1 point placed, at least 2 are needed", "{0} points placés": "{0} points placed", "placé à {0}": "placed at {0}", "à placer": "to place", "Les 5 points sont placés. Pour en corriger un, choisissez son étape ci-dessus ou revenez sur son image, puis cliquez sur la balle.": "All 5 points are placed. To fix one, pick its step above or go back to its frame, then click the ball.", "{0} : cliquez sur la balle pour replacer ce point. Vous pouvez aussi changer d'image avant.": "{0}: click the ball to move this point. You can also change frame first.", "Étape {0} sur 5. {1}": "Step {0} of 5. {1}", "{0} est placé sur cette image. Touchez la balle pour le corriger.": "{0} is placed on this frame. Tap the ball to correct it.", "Un point": "A point", "Touchez la balle pour ajouter un point sur cette image.": "Tap the ball to add a point on this frame.", "Les 5 points sont placés. Revenez sur l'image d'un point pour le corriger.": "All 5 points are placed. Go back to a point's frame to correct it.", "Étape {0} sur 5, {1}. {2}": "Step {0} of 5, {1}. {2}", "Les 5 points sont placés. Pour en corriger un, revenez sur son image (repères au-dessus de la barre de temps) et touchez la balle.": "All 5 points are placed. To fix one, go back to its frame (markers above the timeline) and tap the ball.", "Une autre étape est déjà placée sur cette image. Avancez ou reculez la vidéo, puis cliquez de nouveau.": "Another step is already placed on this frame. Move the video forward or back, then click again.", "Analyse de l'image…": "Analysing the frame…", "Ce qui bouge sur cette image est surligné en rose. Cherchez un petit point isolé dans le ciel : c'est la balle. Un clic simple à côté se cale dessus.": "What moves in this frame is highlighted in pink. Look for a small isolated dot in the sky: that is the ball. A single click next to it snaps onto it.", "Rien ne bouge sur cette image d'après l'analyse. Avancez d'une image ou deux.": "Nothing moves in this frame according to the analysis. Move one or two frames forward.", "L'analyse n'a pas pu lire cette image sur cet appareil.": "The analysis could not read this frame on this device.", "Recherche de la balle en cours…": "Looking for the ball…", "Recherche de la balle en cours… {0} positions trouvées ({1}).": "Looking for the ball… {0} positions found ({1}).", "Recherche de la balle en cours… {0} position trouvée ({1}).": "Looking for the ball… {0} position found ({1}).", "La balle n'a pas pu être suivie sur cette vidéo (trop petite, trop floue ou trop proche de la couleur du fond). Placez les points à la main avec la méthode guidée.": "The ball could not be tracked in this video (too small, too blurry or too close to the background colour). Place the points by hand with the guided method.", "Suivi terminé : balle trouvée sur {0} images jusqu'à {1}, {2} points placés. Lancez la lecture pour vérifier. Un point mal placé se corrige en le faisant glisser ou se supprime, et Annuler revient à vos deux points.": "Tracking done: ball found on {0} frames up to {1}, {2} points placed. Press play to check. Drag a misplaced point to fix it or delete it, and Undo brings back your two points.", "La vidéo est trop courte après le premier point pour mesurer un mouvement de caméra.": "The video is too short after the first point to measure camera movement.", "Analyse des mouvements de caméra… {0} %": "Analysing camera movement… {0}%", "L'analyse n'a pas abouti sur cette vidéo. Le tracé reste fixé à l'image.": "The analysis did not succeed on this video. The trace stays fixed to the picture.", "Caméra suivie de {0} à {1}. Zoom mesuré : ×{2}. Le tracé est maintenant accroché au décor. Décochez la case pour comparer.": "Camera tracked from {0} to {1}. Measured zoom: ×{2}. The trace is now pinned to the scenery. Untick the box to compare.", "Longueur de la traînée : {0} s": "Trail length: {0} s", "Pause après le sommet : {0} s": "Pause after the apex: {0} s", "Pause après l'arrivée : {0} s": "Pause after landing: {0} s", "Votre navigateur ne sait pas enregistrer de vidéo depuis cette page. Essayez avec une version récente de Chrome, Edge ou Safari.": "Your browser cannot record video from this page. Try a recent version of Chrome, Edge or Safari.", "Création en cours. Gardez cette page au premier plan.": "Creating the video. Keep this page in the foreground.", "L'enregistrement n'a pas pu démarrer dans ce navigateur.": "Recording could not start in this browser.", "Export arrêté. Rien n'a été créé.": "Export stopped. Nothing was created.", "Vidéo prête ({0} Mo, format {1}). Vérifiez-la puis enregistrez-la.": "Video ready ({0} MB, {1} format). Check it, then save it.", "La lecture n'a pas pu démarrer pour l'export.": "Playback could not start for the export.", "Vidéo enregistrée sous le nom {0}.": "Video saved as {0}.", "Enregistrement annulé. La vidéo reste disponible ci-dessus.": "Save cancelled. The video is still available above.", "Une demande d'enregistrement est déjà ouverte. Répondez-y, puis réessayez.": "A save request is already open. Answer it, then try again.", "Cette application ne peut pas enregistrer de fichier. Ouvrez la page dans un navigateur sur ordinateur.": "This app cannot save files. Open the page in a browser on a computer.", "L'enregistrement n'a pas abouti. Vous pouvez aussi utiliser le menu du lecteur ci-dessus (clic droit, Enregistrer la vidéo sous).": "The save did not go through. You can also use the player menu above (right-click, Save video as).", "Si le téléchargement ne démarre pas, utilisez le menu du lecteur ci-dessus (clic droit, Enregistrer la vidéo sous).": "If the download does not start, use the player menu above (right-click, Save video as).", "Utilisez le menu du lecteur ci-dessus (clic droit, Enregistrer la vidéo sous).": "Use the player menu above (right-click, Save video as).", "TROU": "HOLE", "CLUB : ": "CLUB: ", "Traceur de balle de golf": "Golf ball tracer", "Pause après le sommet : 0,5 s": "Pause after the apex: 0.5 s"};
+Object.assign(EN,{"Couper le début ici": "Trim start here", "Couper la fin ici": "Trim end here", "Annuler les coupes": "Reset trims", "Vidéo gardée : de {0} à {1}, soit {2} s. Le reste ne sera pas exporté.": "Kept video: {0} to {1}, i.e. {2} s. The rest will not be exported.", "Vidéo gardée en entier. Pour la raccourcir, placez-vous à un instant, puis coupez le début ou la fin.": "Whole video kept. To shorten it, go to a moment, then trim the start or the end.", "Vidéo gardée (entre les coupes)": "Kept video (between the trims)"});
 var REV={};Object.keys(EN).forEach(function(k){if(k.indexOf("{0}")<0&&REV[EN[k]]===undefined)REV[EN[k]]=k;});
 var LANG="fr";
 try{LANG=localStorage.getItem("traceur.lang")||((navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en");}catch(e){}
@@ -339,6 +350,15 @@ var pts=[],sel=-1,undoStack=[],dirty=true,exporting=false,drag=false,pointer=nul
 var style={color:"#ff3b30",width:6,glow:2,head:true,smooth:0.8,speed:0.6,ease:0.3,fade:"apex",hold:0.5,useCam:true};
 var N=24;
 var autoDots=null,autoHalt=false;
+/* Coupes : seule la partie entre trimIn et trimOut est lue en boucle d'apercu et exportee. */
+var trimIn=0,trimOut=null;
+function tOut(){return trimOut===null?(video.duration||0):trimOut;}
+function trimUI(){
+  var d=video.duration||1,cut=trimIn>0||trimOut!==null;
+  $("keep").style.marginLeft=(trimIn/d*100)+"%";$("keep").style.width=((tOut()-trimIn)/d*100)+"%";
+  $("trimR").disabled=!cut||exporting;
+  $("trimInfo").textContent=cut?T("Vidéo gardée : de {0} à {1}, soit {2} s. Le reste ne sera pas exporté.",fmt(trimIn),fmt(tOut()),num((tOut()-trimIn).toFixed(1))):T("Vidéo gardée en entier. Pour la raccourcir, placez-vous à un instant, puis coupez le début ou la fin.");
+}
 /* Mouvements de camera : pour chaque instant, passage image -> repere fixe du decor (ref = S*p + (X,Y)). */
 var cam=null,camHalt=false;
 function camOn(){return !!cam&&$("camOn").checked;}
@@ -603,7 +623,7 @@ function loadFile(f){
   if(!f)return;
   $("loadErr").hidden=true;
   if(video.src)URL.revokeObjectURL(video.src);
-  pts=[];sel=-1;undoStack=[];active=0;hintMsg="";cam=null;$("camOn").checked=false;$("camOn").disabled=true;$("camStatus").textContent=T(CAM_TXT);
+  pts=[];sel=-1;undoStack=[];active=0;hintMsg="";trimIn=0;trimOut=null;cam=null;$("camOn").checked=false;$("camOn").disabled=true;$("camStatus").textContent=T(CAM_TXT);
   video.src=URL.createObjectURL(f);
   video.load();
 }
@@ -688,6 +708,7 @@ function render(){
   if(pointer&&!loupe.hidden)drawLoupe();
 }
 function loop(){
+  if(loaded&&!exporting&&trimOut!==null&&!video.paused&&video.currentTime>=trimOut)video.pause();
   if(loaded&&(dirty||!video.paused)){dirty=false;render();}
   requestAnimationFrame(loop);
 }
@@ -726,6 +747,7 @@ function refresh(){
   $("del").disabled=sel<0||exporting;
   $("undo").disabled=!undoStack.length||exporting;
   $("undo2").disabled=!undoStack.length||exporting;
+  trimUI();
   stageHint();
   $("clear").disabled=!n||exporting;
   $("export").disabled=n<2||exporting;
@@ -851,14 +873,14 @@ overlay.addEventListener("pointerleave",function(){if(!drag)loupe.hidden=true;di
 
 /* ---------- Transport ---------- */
 function step(n){if(exporting||!loaded)return;video.pause();goTo(now()+n/fps());}
-function rewind(){if(exporting||!loaded)return;video.pause();sel=-1;goTo(0);refresh();}
+function rewind(){if(exporting||!loaded)return;video.pause();sel=-1;goTo(trimIn);refresh();}
 function toggle(){
   if(exporting||!loaded)return;
   if(!video.paused){video.pause();return;}
   loupe.hidden=true;
   var d=video.duration||0,t=now();
   want=null;applied=null;
-  if(video.ended||t>=d-0.05)video.currentTime=0;
+  if(video.ended||t>=tOut()-0.05)video.currentTime=trimIn;
   else if(Math.abs(video.currentTime-t)>0.001)video.currentTime=t;
   video.play().catch(function(){});
 }
@@ -879,6 +901,19 @@ $("mode").addEventListener("change",function(e){
   mode=e.target.value;pts=[];sel=-1;active=0;hintMsg="";refresh();
 });
 $("undo2").onclick=undo;
+$("trimA").onclick=function(){
+  if(exporting||!loaded)return;
+  var t=now();trimIn=t<0.02?0:t;
+  if(trimIn>=tOut()-0.2)trimOut=null;
+  $("range").value="all";trimUI();
+};
+$("trimB").onclick=function(){
+  if(exporting||!loaded)return;
+  var t=now(),d=video.duration||0;trimOut=t>=d-0.02?null:t;
+  if(trimOut!==null&&trimOut<=trimIn+0.2)trimIn=0;
+  $("range").value="all";trimUI();
+};
+$("trimR").onclick=function(){trimIn=0;trimOut=null;trimUI();};
 ["seeked","timeupdate"].forEach(function(ev){video.addEventListener(ev,stageHint);});
 $("del").onclick=delSel;$("undo").onclick=undo;
 $("clear").onclick=function(){if(!pts.length)return;pushUndo();pts=[];sel=-1;active=0;hintMsg="";refresh();};
@@ -968,7 +1003,7 @@ $("fps").addEventListener("change",function(){aid.key=null;aidUpdate();});
 /* ---------- Suivi automatique ---------- */
 function lockUI(v){
   exporting=v;
-  ["b0","b10","b1","f1","f10","play","seek","speed","fps","range","mode"].forEach(function(id){$(id).disabled=v;});
+  ["b0","b10","b1","f1","f10","play","seek","speed","fps","range","mode","trimA","trimB"].forEach(function(id){$(id).disabled=v;});
   overlay.style.cursor=v?"default":"crosshair";
   refresh();
 }
@@ -1178,7 +1213,7 @@ function seekTo(t){return new Promise(function(res){
 });}
 function setExporting(v){
   exporting=v;$("cancel").hidden=!v;$("prog").hidden=!v;
-  ["b0","b10","b1","f1","f10","play","seek","speed","fps","range","mode"].forEach(function(id){$(id).disabled=v;});
+  ["b0","b10","b1","f1","f10","play","seek","speed","fps","range","mode","trimA","trimB"].forEach(function(id){$(id).disabled=v;});
   overlay.style.cursor=v?"default":"crosshair";
   refresh();
 }
@@ -1188,8 +1223,8 @@ $("export").addEventListener("click",async function(){
   var ec=document.createElement("canvas");ec.width=w;ec.height=h;
   if(!mime||!ec.captureStream){setStatus(T("Votre navigateur ne sait pas enregistrer de vidéo depuis cette page. Essayez avec une version récente de Chrome, Edge ou Safari."),"err");return;}
   var ectx=ec.getContext("2d");
-  var dur=video.duration,t0=0,t1=dur;
-  if($("range").value==="shot"){t0=Math.max(0,pts[0].t-1.5);t1=Math.min(dur,fadeEnd(scenePts(),style));}
+  var dur=tOut(),t0=trimIn,t1=dur;
+  if($("range").value==="shot"){t0=Math.max(trimIn,pts[0].t-1.5);t1=Math.min(dur,fadeEnd(scenePts(),style));if(t1<=t0+0.2){t0=trimIn;t1=dur;}}
   cancelled=false;resultBlob=null;
   $("save").hidden=true;$("result").hidden=true;loupe.hidden=true;
   video.pause();
