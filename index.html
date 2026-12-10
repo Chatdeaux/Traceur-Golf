@@ -166,6 +166,7 @@ aside{display:grid;gap:14px;align-content:start}
 .field input[type=range]{width:100%;accent-color:var(--accent)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid2 .wide{grid-column:1 / -1}
+input[type=color]{width:100%;height:38px;padding:3px;background:#222e3a;border:1px solid var(--line);border-radius:8px;cursor:pointer}
 .check{display:flex;gap:8px;align-items:center;font-size:15px}
 .check input{accent-color:var(--accent);width:18px;height:18px}
 progress{width:100%;height:10px;accent-color:var(--accent)}
@@ -262,6 +263,9 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
       <label class="field wide" for="bName">Joueur
         <input type="text" id="bName" maxlength="24" placeholder="Nom" autocomplete="off">
       </label>
+      <label class="field wide" for="bCol">Couleur du joueur
+        <input type="color" id="bCol" value="#12233b">
+      </label>
       <label class="field" for="bScore">Score
         <input type="text" id="bScore" maxlength="4" placeholder="+2, E, -1" autocomplete="off">
       </label>
@@ -301,12 +305,34 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
         <option value="shot">Seulement le coup (1,5 s avant, 3 s après)</option>
       </select>
     </label>
+    <div class="grid2">
+      <label class="field" for="res">Résolution
+        <select id="res">
+          <option value="1080">1080p (recommandé)</option>
+          <option value="orig">Originale</option>
+          <option value="720">720p</option>
+        </select>
+      </label>
+      <label class="field" for="ofps">Cadence
+        <select id="ofps">
+          <option value="60">60 images/s (recommandé)</option>
+          <option value="30">30 images/s</option>
+        </select>
+      </label>
+    </div>
+    <p>Une vidéo plus petite ou moins rapide que ces réglages garde sa taille et sa cadence d'origine.</p>
+    <label class="field" for="quality">Qualité
+      <select id="quality">
+        <option value="hq">Fluide : image par image (recommandé)</option>
+        <option value="rt">Rapide : en temps réel</option>
+      </select>
+    </label>
     <div class="row">
       <button class="btn primary" id="export" disabled>Créer la vidéo</button>
       <button class="btn" id="cancel" hidden>Arrêter</button>
     </div>
     <progress id="prog" max="1" value="0" hidden></progress>
-    <p id="status">L'export rejoue la vidéo en temps réel avec le son. Gardez cette page au premier plan pendant ce temps.</p>
+    <p id="status">L'export fluide reconstruit la vidéo image par image : c'est plus long, mais sans saccades. Gardez cette page ouverte pendant ce temps.</p>
     <video id="result" controls playsinline hidden></video>
     <button class="btn primary" id="save" hidden>Enregistrer la vidéo</button>
   </div>
@@ -320,6 +346,9 @@ var $=function(id){return document.getElementById(id)};
 var CAM_TXT=$("camStatus").textContent;
 var EN={"Traceur": "Ball", "de balle": "tracer", "Changer de vidéo": "Change video", "Déposez votre vidéo ici": "Drop your video here", "MP4, MOV ou WebM, filmée sur trépied. La vidéo reste sur votre appareil, rien n'est envoyé en ligne.": "MP4, MOV or WebM, filmed on a tripod. The video stays on your device, nothing is uploaded.", "Choisir une vidéo": "Choose a video", "Exemple de rendu": "Sample result", "Annuler": "Undo", "Début": "Start", "Lecture": "Play", "Vitesse": "Speed", "Images/s": "Frames/s", "Clavier :": "Keyboard:", "Espace": "Space", "lecture,": "play or pause,", "image par image (avec": "frame by frame (with", "Maj": "Shift", ": 10 images),": ": 10 frames),", "revient au départ,": "returns to the start,", "Suppr": "Del", "efface le point choisi,": "deletes the selected point,", "annule.": "undoes.", "Placer les points": "Place the points", "Méthode": "Method", "Guidée : 5 points (recommandé)": "Guided: 5 points (recommended)", "Libre : autant de points que voulu": "Free: as many points as you like", "Allez à l'image de l'impact et cliquez sur la balle.": "Go to the impact frame and click the ball.", "Avancez de quelques images, cliquez de nouveau sur la balle.": "Move a few frames forward, then click the ball again.", "Répétez jusqu'à l'atterrissage. Cinq à huit points suffisent, dont un au sommet.": "Repeat until landing. Five to eight points are enough, including one at the apex.", "Le tracé reste masqué tant que la vidéo est en pause, pour laisser voir la balle. Lancez la lecture pour le voir. La loupe aide à viser.": "The trace stays hidden while the video is paused, so you can see the ball. Press play to see it. The magnifier helps you aim.", "Révéler la balle (surligne en rose ce qui bouge)": "Reveal the ball (highlights what moves in pink)", "Compare l'image avec la précédente et la suivante : une balle en vol apparaît comme un petit point rose, même quand on la devine à peine. Un clic simple à côté d'un point rose se cale dessus.": "Compares the frame with the previous and next ones: a ball in flight shows up as a small pink dot, even when you can barely make it out. A single click next to a pink dot snaps onto it.", "Suivi automatique (essai)": "Automatic tracking (beta)", "Arrêter le suivi": "Stop tracking", "Placez les deux premiers points (Départ et Montée), puis lancez le suivi : l'outil cherche la balle image par image et place les points suivants. Ça marche quand la balle se détache nettement du fond.": "Place the first two points (Start and Climb), then run the tracking: the tool looks for the ball frame by frame and places the following points. It works when the ball stands out clearly from the background.", "Suivre le zoom de la caméra": "Track the camera zoom", "Arrêter l'analyse": "Stop analysis", "Accrocher le tracé au décor": "Pin the trace to the scenery", "Si vous zoomez ou bougez la caméra pendant le coup, lancez cette analyse. Le tracé reste alors accroché au paysage : il s'agrandit avec le zoom et peut sortir du cadre.": "If you zoom or move the camera during the shot, run this analysis. The trace then stays pinned to the landscape: it grows with the zoom and can leave the frame.", "Lissage de la courbe": "Curve smoothing", "À gauche, la courbe passe exactement par vos points. À droite, elle est lissée et peut s'en écarter un peu.": "On the left, the curve goes exactly through your points. On the right, it is smoothed and may drift from them a little.", "Aucun point placé": "No point placed", "Supprimer le point": "Delete point", "Tout effacer": "Clear all", "Style du tracé": "Trace style", "Épaisseur": "Thickness", "Halo lumineux": "Glow", "Vitesse du tracé :": "Trace speed:", "À 100 %, le tracé colle à la balle. En dessous, il se dessine plus lentement et finit après l'atterrissage.": "At 100%, the trace sticks to the ball. Below that, it draws more slowly and finishes after landing.", "Ralenti après le sommet :": "Slowdown after the apex:", "À 0 %, le tracé garde le rythme de vos points. Plus haut, il ralentit de plus en plus entre le sommet et l'arrivée.": "At 0%, the trace keeps the pace of your points. Higher, it slows down more and more between the apex and landing.", "Fin du tracé": "End of the trace", "S'efface dès le sommet": "Erases from the apex", "S'efface après l'arrivée": "Erases after landing", "Traînée qui suit la balle": "Trail following the ball", "Reste affiché": "Stays on screen", "Voir le tracé quand la vidéo est en pause": "Show the trace while the video is paused", "Point lumineux en tête du tracé": "Bright dot at the head of the trace", "Bandeau de score": "Score banner", "Afficher le bandeau sur la vidéo": "Show the banner on the video", "Joueur": "Player", "Trou": "Hole", "Coup n°": "Shot no.", "Unité": "Unit", "Mètres": "Metres", "En haut à droite": "Top right", "En haut à gauche": "Top left", "En bas à droite": "Bottom right", "En bas à gauche": "Bottom left", "Taille": "Size", "Les champs vides ne s'affichent pas. Vos saisies sont gardées dans ce navigateur pour la vidéo suivante.": "Empty fields are not shown. Your entries are kept in this browser for the next video.", "Exporter": "Export", "Partie à exporter": "Part to export", "Vidéo entière": "Whole video", "Seulement le coup (1,5 s avant, 3 s après)": "Only the shot (1.5 s before, 3 s after)", "Créer la vidéo": "Create the video", "Arrêter": "Stop", "L'export rejoue la vidéo en temps réel avec le son. Gardez cette page au premier plan pendant ce temps.": "The export replays the video in real time with sound. Keep this page in the foreground meanwhile.", "Enregistrer la vidéo": "Save the video", "Exemple de tracé animé sur un parcours dessiné": "Sample animated trace over a drawn golf course", "Position dans la vidéo": "Position in the video", "Revenir au début de la vidéo": "Back to the start of the video", "Reculer de 10 images": "Back 10 frames", "Reculer d'une image": "Back one frame", "Avancer d'une image": "Forward one frame", "Avancer de 10 images": "Forward 10 frames", "Couleur du tracé": "Trace colour", "Rouge": "Red", "Jaune": "Yellow", "Bleu": "Blue", "Rose": "Pink", "Blanc": "White", "Nom": "Name", "Fer 6": "6 iron", "Langue": "Language", "Départ": "Start point", "Montée": "Climb", "Sommet": "Apex", "Descente": "Descent", "Arrivée": "Landing", "Allez à l'image de l'impact, puis cliquez sur la balle.": "Go to the impact frame, then click the ball.", "Avancez la vidéo jusqu'à mi-montée, puis cliquez sur la balle.": "Move the video to mid-climb, then click the ball.", "Avancez jusqu'au point le plus haut, puis cliquez sur la balle.": "Move to the highest point, then click the ball.", "Avancez jusqu'à mi-descente, puis cliquez sur la balle.": "Move to mid-descent, then click the ball.", "Avancez jusqu'à l'atterrissage, ou la dernière image où la balle se voit, puis cliquez dessus.": "Move to the landing, or the last frame where the ball is visible, then click it.", "Ce fichier ne peut pas être lu par votre navigateur. Convertissez-le en MP4 (H.264), ou essayez avec Chrome ou Safari, puis rechargez-le.": "Your browser cannot play this file. Convert it to MP4 (H.264), or try Chrome or Safari, then load it again.", "{0} à {1}": "{0} at {1}", "Point {0}": "Point {0}", "{0} points sur 5 placés": "{0} of 5 points placed", "{0} point sur 5 placé": "{0} of 5 points placed", "1 point placé, il en faut au moins 2": "1 point placed, at least 2 are needed", "{0} points placés": "{0} points placed", "placé à {0}": "placed at {0}", "à placer": "to place", "Les 5 points sont placés. Pour en corriger un, choisissez son étape ci-dessus ou revenez sur son image, puis cliquez sur la balle.": "All 5 points are placed. To fix one, pick its step above or go back to its frame, then click the ball.", "{0} : cliquez sur la balle pour replacer ce point. Vous pouvez aussi changer d'image avant.": "{0}: click the ball to move this point. You can also change frame first.", "Étape {0} sur 5. {1}": "Step {0} of 5. {1}", "{0} est placé sur cette image. Touchez la balle pour le corriger.": "{0} is placed on this frame. Tap the ball to correct it.", "Un point": "A point", "Touchez la balle pour ajouter un point sur cette image.": "Tap the ball to add a point on this frame.", "Les 5 points sont placés. Revenez sur l'image d'un point pour le corriger.": "All 5 points are placed. Go back to a point's frame to correct it.", "Étape {0} sur 5, {1}. {2}": "Step {0} of 5, {1}. {2}", "Les 5 points sont placés. Pour en corriger un, revenez sur son image (repères au-dessus de la barre de temps) et touchez la balle.": "All 5 points are placed. To fix one, go back to its frame (markers above the timeline) and tap the ball.", "Une autre étape est déjà placée sur cette image. Avancez ou reculez la vidéo, puis cliquez de nouveau.": "Another step is already placed on this frame. Move the video forward or back, then click again.", "Analyse de l'image…": "Analysing the frame…", "Ce qui bouge sur cette image est surligné en rose. Cherchez un petit point isolé dans le ciel : c'est la balle. Un clic simple à côté se cale dessus.": "What moves in this frame is highlighted in pink. Look for a small isolated dot in the sky: that is the ball. A single click next to it snaps onto it.", "Rien ne bouge sur cette image d'après l'analyse. Avancez d'une image ou deux.": "Nothing moves in this frame according to the analysis. Move one or two frames forward.", "L'analyse n'a pas pu lire cette image sur cet appareil.": "The analysis could not read this frame on this device.", "Recherche de la balle en cours…": "Looking for the ball…", "Recherche de la balle en cours… {0} positions trouvées ({1}).": "Looking for the ball… {0} positions found ({1}).", "Recherche de la balle en cours… {0} position trouvée ({1}).": "Looking for the ball… {0} position found ({1}).", "La balle n'a pas pu être suivie sur cette vidéo (trop petite, trop floue ou trop proche de la couleur du fond). Placez les points à la main avec la méthode guidée.": "The ball could not be tracked in this video (too small, too blurry or too close to the background colour). Place the points by hand with the guided method.", "Suivi terminé : balle trouvée sur {0} images jusqu'à {1}, {2} points placés. Lancez la lecture pour vérifier. Un point mal placé se corrige en le faisant glisser ou se supprime, et Annuler revient à vos deux points.": "Tracking done: ball found on {0} frames up to {1}, {2} points placed. Press play to check. Drag a misplaced point to fix it or delete it, and Undo brings back your two points.", "La vidéo est trop courte après le premier point pour mesurer un mouvement de caméra.": "The video is too short after the first point to measure camera movement.", "Analyse des mouvements de caméra… {0} %": "Analysing camera movement… {0}%", "L'analyse n'a pas abouti sur cette vidéo. Le tracé reste fixé à l'image.": "The analysis did not succeed on this video. The trace stays fixed to the picture.", "Caméra suivie de {0} à {1}. Zoom mesuré : ×{2}. Le tracé est maintenant accroché au décor. Décochez la case pour comparer.": "Camera tracked from {0} to {1}. Measured zoom: ×{2}. The trace is now pinned to the scenery. Untick the box to compare.", "Longueur de la traînée : {0} s": "Trail length: {0} s", "Pause après le sommet : {0} s": "Pause after the apex: {0} s", "Pause après l'arrivée : {0} s": "Pause after landing: {0} s", "Votre navigateur ne sait pas enregistrer de vidéo depuis cette page. Essayez avec une version récente de Chrome, Edge ou Safari.": "Your browser cannot record video from this page. Try a recent version of Chrome, Edge or Safari.", "Création en cours. Gardez cette page au premier plan.": "Creating the video. Keep this page in the foreground.", "L'enregistrement n'a pas pu démarrer dans ce navigateur.": "Recording could not start in this browser.", "Export arrêté. Rien n'a été créé.": "Export stopped. Nothing was created.", "Vidéo prête ({0} Mo, format {1}). Vérifiez-la puis enregistrez-la.": "Video ready ({0} MB, {1} format). Check it, then save it.", "La lecture n'a pas pu démarrer pour l'export.": "Playback could not start for the export.", "Vidéo enregistrée sous le nom {0}.": "Video saved as {0}.", "Enregistrement annulé. La vidéo reste disponible ci-dessus.": "Save cancelled. The video is still available above.", "Une demande d'enregistrement est déjà ouverte. Répondez-y, puis réessayez.": "A save request is already open. Answer it, then try again.", "Cette application ne peut pas enregistrer de fichier. Ouvrez la page dans un navigateur sur ordinateur.": "This app cannot save files. Open the page in a browser on a computer.", "L'enregistrement n'a pas abouti. Vous pouvez aussi utiliser le menu du lecteur ci-dessus (clic droit, Enregistrer la vidéo sous).": "The save did not go through. You can also use the player menu above (right-click, Save video as).", "Si le téléchargement ne démarre pas, utilisez le menu du lecteur ci-dessus (clic droit, Enregistrer la vidéo sous).": "If the download does not start, use the player menu above (right-click, Save video as).", "Utilisez le menu du lecteur ci-dessus (clic droit, Enregistrer la vidéo sous).": "Use the player menu above (right-click, Save video as).", "TROU": "HOLE", "CLUB : ": "CLUB: ", "Traceur de balle de golf": "Golf ball tracer", "Pause après le sommet : 0,5 s": "Pause after the apex: 0.5 s"};
 Object.assign(EN,{"Couper le début ici": "Trim start here", "Couper la fin ici": "Trim end here", "Annuler les coupes": "Reset trims", "Vidéo gardée : de {0} à {1}, soit {2} s. Le reste ne sera pas exporté.": "Kept video: {0} to {1}, i.e. {2} s. The rest will not be exported.", "Vidéo gardée en entier. Pour la raccourcir, placez-vous à un instant, puis coupez le début ou la fin.": "Whole video kept. To shorten it, go to a moment, then trim the start or the end.", "Vidéo gardée (entre les coupes)": "Kept video (between the trims)"});
+Object.assign(EN,{"Qualité": "Quality", "Fluide : image par image (recommandé)": "Smooth: frame by frame (recommended)", "Rapide : en temps réel": "Fast: in real time", "L'export fluide reconstruit la vidéo image par image : c'est plus long, mais sans saccades. Gardez cette page ouverte pendant ce temps.": "The smooth export rebuilds the video frame by frame: it takes longer, but there is no stutter. Keep this page open meanwhile.", "Préparation de l'export…": "Preparing the export…", "Création image par image : {0} sur {1}. Gardez cette page ouverte.": "Building frame by frame: {0} of {1}. Keep this page open.", "Ajout du son…": "Adding the sound…", " Le son n'a pas pu être ajouté dans ce mode sur ce navigateur. Pour le garder, choisissez l'export rapide.": " The sound could not be added in this mode on this browser. To keep it, choose the fast export.", "L'export fluide n'a pas abouti sur ce navigateur. Choisissez l'export rapide dans le menu Qualité et relancez.": "The smooth export did not succeed on this browser. Choose the fast export in the Quality menu and try again."});
+Object.assign(EN,{"Résolution": "Resolution", "1080p (recommandé)": "1080p (recommended)", "Originale": "Original", "Cadence": "Frame rate", "60 images/s (recommandé)": "60 frames/s (recommended)", "30 images/s": "30 frames/s", "Une vidéo plus petite ou moins rapide que ces réglages garde sa taille et sa cadence d'origine.": "A video smaller or slower than these settings keeps its original size and frame rate.", " Sortie : {0} × {1}, {2} images/s.": " Output: {0} × {1}, {2} frames/s.", " Sortie : {0} × {1}.": " Output: {0} × {1}."});
+Object.assign(EN,{"Couleur du joueur": "Player colour"});
 var REV={};Object.keys(EN).forEach(function(k){if(k.indexOf("{0}")<0&&REV[EN[k]]===undefined)REV[EN[k]]=k;});
 var LANG="fr";
 try{LANG=localStorage.getItem("traceur.lang")||((navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en");}catch(e){}
@@ -351,7 +380,7 @@ var style={color:"#ff3b30",width:6,glow:2,head:true,smooth:0.8,speed:0.6,ease:0.
 var N=24;
 var autoDots=null,autoHalt=false;
 /* Coupes : seule la partie entre trimIn et trimOut est lue en boucle d'apercu et exportee. */
-var trimIn=0,trimOut=null;
+var trimIn=0,trimOut=null,srcFile=null;
 function tOut(){return trimOut===null?(video.duration||0):trimOut;}
 function trimUI(){
   var d=video.duration||1,cut=trimIn>0||trimOut!==null;
@@ -528,7 +557,7 @@ function drawTracer(ctx,P,t,H,st){
 }
 
 /* ---------- Bandeau de score ---------- */
-var board={on:false,name:"",score:"",hole:"",par:"",shot:"",dist:"",unit:"m",club:"",pos:"tr",scale:1};
+var board={on:false,col:"#12233b",name:"",score:"",hole:"",par:"",shot:"",dist:"",unit:"m",club:"",pos:"tr",scale:1};
 function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
 function lum(hex){var v=parseInt(hex.slice(1),16);return (0.299*(v>>16&255)+0.587*(v>>8&255)+0.114*(v&255))/255;}
 function drawBoard(ctx,W,H,accent){
@@ -549,8 +578,9 @@ function drawBoard(ctx,W,H,accent){
   /* ligne 1 : score, joueur, trou */
   box(x,y,cs,h1,accent);
   if(board.score)txt(String(board.score).toUpperCase(),x+cs/2,y+h1/2+2*s,40*s,lum(accent)>0.7?NAVY:"#fff","center",cs-14*s);
-  box(x+cs+g,y,cm,h1,NAVY);
-  if(board.name)txt(board.name.toUpperCase(),x+cs+g+cm-18*s,y+h1/2+2*s,40*s,"#fff","right",cm-34*s);
+  var pc=/^#[0-9a-f]{6}$/i.test(board.col)?board.col:NAVY;
+  box(x+cs+g,y,cm,h1,pc);
+  if(board.name)txt(board.name.toUpperCase(),x+cs+g+cm-18*s,y+h1/2+2*s,40*s,lum(pc)>0.6?NAVY:"#fff","right",cm-34*s);
   box(xr,y,ch,h1,WHITE);
   if(board.hole){txt(T("TROU"),xr+ch/2,y+15*s,15*s,MID,"center");txt(String(board.hole),xr+ch/2,y+46*s,44*s,NAVY,"center",ch-12*s);}
   /* ligne 2 : coups joues, par */
@@ -576,7 +606,7 @@ function drawBoard(ctx,W,H,accent){
   ctx.restore();
 }
 (function(){
-  var map={bOn:"on",bName:"name",bScore:"score",bHole:"hole",bPar:"par",bShot:"shot",bDist:"dist",bUnit:"unit",bClub:"club",bPos:"pos",bScale:"scale"};
+  var map={bCol:"col",bOn:"on",bName:"name",bScore:"score",bHole:"hole",bPar:"par",bShot:"shot",bDist:"dist",bUnit:"unit",bClub:"club",bPos:"pos",bScale:"scale"};
   try{var sv=JSON.parse(localStorage.getItem("traceur.board")||"null");if(sv&&typeof sv==="object")for(var k in board)if(sv[k]!==undefined)board[k]=sv[k];}catch(e){}
   board.scale=+board.scale||1;
   Object.keys(map).forEach(function(id){
@@ -622,6 +652,7 @@ if(!reduce)requestAnimationFrame(demoLoop);
 function loadFile(f){
   if(!f)return;
   $("loadErr").hidden=true;
+  srcFile=f;srcFps=0;fpsDiffs=[];lastMT=-1;
   if(video.src)URL.revokeObjectURL(video.src);
   pts=[];sel=-1;undoStack=[];active=0;hintMsg="";trimIn=0;trimOut=null;cam=null;$("camOn").checked=false;$("camOn").disabled=true;$("camStatus").textContent=T(CAM_TXT);
   video.src=URL.createObjectURL(f);
@@ -1003,7 +1034,7 @@ $("fps").addEventListener("change",function(){aid.key=null;aidUpdate();});
 /* ---------- Suivi automatique ---------- */
 function lockUI(v){
   exporting=v;
-  ["b0","b10","b1","f1","f10","play","seek","speed","fps","range","mode","trimA","trimB"].forEach(function(id){$(id).disabled=v;});
+  ["b0","b10","b1","f1","f10","play","seek","speed","fps","range","mode","trimA","trimB","quality","res","ofps"].forEach(function(id){$(id).disabled=v;});
   overlay.style.cursor=v?"default":"crosshair";
   refresh();
 }
@@ -1213,18 +1244,147 @@ function seekTo(t){return new Promise(function(res){
 });}
 function setExporting(v){
   exporting=v;$("cancel").hidden=!v;$("prog").hidden=!v;
-  ["b0","b10","b1","f1","f10","play","seek","speed","fps","range","mode","trimA","trimB"].forEach(function(id){$(id).disabled=v;});
+  ["b0","b10","b1","f1","f10","play","seek","speed","fps","range","mode","trimA","trimB","quality","res","ofps"].forEach(function(id){$(id).disabled=v;});
   overlay.style.cursor=v?"default":"crosshair";
   refresh();
 }
+function exportRange(){
+  var dur=tOut(),t0=trimIn,t1=dur;
+  if($("range").value==="shot"){t0=Math.max(trimIn,pts[0].t-1.5);t1=Math.min(dur,fadeEnd(scenePts(),style));if(t1<=t0+0.2){t0=trimIn;t1=dur;}}
+  return [t0,t1];
+}
+/* Taille et cadence de sortie. La cadence d'origine est estimee pendant la lecture, pour ne pas inventer d'images. */
+var srcFps=0,fpsDiffs=[],lastMT=-1;
+function watchFps(nowT,meta){
+  if(!video.paused&&!exporting){
+    var d=meta.mediaTime-lastMT;
+    if(lastMT>=0&&d>0.002&&d<0.12){
+      fpsDiffs.push(d);if(fpsDiffs.length>40)fpsDiffs.shift();
+      if(fpsDiffs.length>=12){
+        var a=fpsDiffs.slice().sort(function(x,y){return x-y;}),est=1/a[a.length>>2],known=[24,25,30,50,60,100,120,240];
+        for(var i=0;i<known.length;i++)if(Math.abs(est-known[i])/known[i]<0.08&&known[i]>srcFps)srcFps=known[i];
+      }
+    }
+  }
+  lastMT=meta.mediaTime;
+  video.requestVideoFrameCallback(watchFps);
+}
+if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(watchFps);
+function outScale(){
+  var W=video.videoWidth,H=video.videoHeight,v=$("res").value,m=Math.min(W,H);
+  return v==="orig"?1:Math.min(1,(v==="720"?720:1080)/m);
+}
+function outFps(){var f=+$("ofps").value||60;return srcFps?Math.min(f,srcFps):f;}
+function avcLevel(w,h,f){var mb=Math.ceil(w/16)*Math.ceil(h/16)*f;return mb<=245760?"avc1.640028":mb<=522240?"avc1.64002A":mb<=983040?"avc1.640033":"avc1.640034";}
+/* Export fluide : chaque image est cherchee, composee puis encodee une a une (WebCodecs), donc aucune image perdue. */
+var HQ_OK=!!(window.VideoEncoder&&window.VideoFrame);
+if(!HQ_OK){$("quality").value="rt";$("quality").options[0].disabled=true;}
+function loadMuxer(){return new Promise(function(res,rej){
+  if(window.Mp4Muxer){res();return;}
+  var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.5/build/mp4-muxer.js";
+  sc.onload=function(){window.Mp4Muxer?res():rej(new Error("muxer"));};sc.onerror=function(){rej(new Error("muxer"));};
+  document.head.appendChild(sc);
+});}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+async function prepAudio(){
+  if(!window.AudioEncoder||!window.AudioData||!srcFile||srcFile.size>600e6)return null;
+  var AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),buf;
+  try{buf=await ac.decodeAudioData(await srcFile.arrayBuffer());}finally{try{ac.close();}catch(e){}}
+  var ch=Math.min(2,buf.numberOfChannels),rate=buf.sampleRate,cfg={codec:"mp4a.40.2",sampleRate:rate,numberOfChannels:ch,bitrate:128000};
+  var sup=await AudioEncoder.isConfigSupported(cfg);
+  return sup&&sup.supported?{buf:buf,ch:ch,rate:rate,cfg:cfg}:null;
+}
+async function exportHQ(){
+  var W=video.videoWidth,H=video.videoHeight,rg=exportRange(),t0=rg[0],t1=rg[1],f=outFps();
+  cancelled=false;resultBlob=null;
+  $("save").hidden=true;$("result").hidden=true;loupe.hidden=true;
+  video.pause();want=null;applied=null;
+  var back=now();
+  setExporting(true);$("prog").value=0;
+  $("cancel").onclick=function(){cancelled=true;};
+  setStatus(T("Préparation de l'export…"));
+  var ve=null,ae=null,noSound=false;
+  try{
+    await loadMuxer();
+    var cfg=null,w=0,h=0,osc=outScale(),sizes=[osc,Math.min(osc,1080/Math.min(W,H)),Math.min(osc,720/Math.min(W,H))];
+    for(var q=0;q<sizes.length&&!cfg;q++){
+      if(sizes[q]>1)continue;
+      w=Math.floor(W*sizes[q]/2)*2;h=Math.floor(H*sizes[q]/2)*2;
+      var c={codec:avcLevel(w,h,f),width:w,height:h,bitrate:Math.round(Math.max(6e6,Math.min(50e6,w*h*6*(1+f/60)))),framerate:f};
+      var sup=await VideoEncoder.isConfigSupported(c);
+      if(sup&&sup.supported)cfg=c;
+    }
+    if(!cfg)throw new Error("codec");
+    /* Le son est encode d'abord, a part : s'il echoue, la video sort quand meme, sans piste audio. */
+    var audio=null,achunks=[];
+    try{
+      audio=await prepAudio();
+      if(audio){
+        var aErr=null;
+        ae=new AudioEncoder({output:function(ch,meta){achunks.push([ch,meta]);},error:function(e){aErr=e;}});
+        ae.configure(audio.cfg);
+        var s0=Math.floor(t0*audio.rate),s1=Math.min(audio.buf.length,Math.floor(t1*audio.rate)),blk=1024*32;
+        for(var p=s0;p<s1&&!aErr;p+=blk){
+          var m=Math.min(blk,s1-p),data=new Float32Array(m*audio.ch);
+          for(var cch=0;cch<audio.ch;cch++)data.set(audio.buf.getChannelData(cch).subarray(p,p+m),cch*m);
+          var ad=new AudioData({format:"f32-planar",sampleRate:audio.rate,numberOfFrames:m,numberOfChannels:audio.ch,timestamp:Math.round((p-s0)*1e6/audio.rate),data:data});
+          ae.encode(ad);ad.close();
+          while(ae.encodeQueueSize>8)await sleep(5);
+        }
+        await ae.flush();ae.close();
+        if(aErr||!achunks.length)audio=null;
+      }
+    }catch(e){audio=null;achunks=[];try{if(ae&&ae.state!=="closed")ae.close();}catch(e2){}}
+    noSound=!audio;
+    var mopt={target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:"avc",width:w,height:h,frameRate:f},fastStart:"in-memory",firstTimestampBehavior:"offset"};
+    if(audio)mopt.audio={codec:"aac",numberOfChannels:audio.ch,sampleRate:audio.rate};
+    var muxer=new Mp4Muxer.Muxer(mopt),encErr=null;
+    ve=new VideoEncoder({output:function(ch,meta){muxer.addVideoChunk(ch,meta);},error:function(e){encErr=e;}});
+    ve.configure(cfg);
+    var ec=document.createElement("canvas");ec.width=w;ec.height=h;
+    var ectx=ec.getContext("2d"),kx=w/W,ky=h/H,est=Object.assign({},style,{bs:kx});
+    var n=Math.max(1,Math.round((t1-t0)*f)),dmax=(video.duration||t1)-0.001;
+    for(var i=0;i<n;i++){
+      if(cancelled)break;
+      if(encErr)throw encErr;
+      var t=t0+i/f;
+      await seekTo(Math.min(dmax,t+0.001));await nextPaint();
+      ectx.setTransform(1,0,0,1,0,0);ectx.drawImage(video,0,0,w,h);
+      ectx.setTransform(kx,0,0,ky,0,0);
+      drawTracer(ectx,pts,t,H,est);drawBoard(ectx,W,H,style.color);
+      var vf=new VideoFrame(ec,{timestamp:Math.round(i*1e6/f),duration:Math.round(1e6/f)});
+      ve.encode(vf,{keyFrame:i%(2*f)===0});vf.close();
+      while(ve.encodeQueueSize>3)await sleep(8);
+      $("prog").value=(i+1)/n;
+      if(i%5===0)setStatus(T("Création image par image : {0} sur {1}. Gardez cette page ouverte.",i+1,n));
+    }
+    if(cancelled){try{ve.close();}catch(e){}setExporting(false);goTo(back);setStatus(T("Export arrêté. Rien n'a été créé."));return;}
+    await ve.flush();ve.close();
+    if(encErr)throw encErr;
+    for(var ai=0;ai<achunks.length;ai++)muxer.addAudioChunk(achunks[ai][0],achunks[ai][1]);
+    muxer.finalize();
+    resultExt="mp4";
+    resultBlob=new Blob([muxer.target.buffer],{type:"video/mp4"});
+    if(resultUrl)URL.revokeObjectURL(resultUrl);
+    resultUrl=URL.createObjectURL(resultBlob);
+    setExporting(false);goTo(back);
+    $("result").src=resultUrl;$("result").hidden=false;$("save").hidden=false;
+    setStatus(T("Vidéo prête ({0} Mo, format {1}). Vérifiez-la puis enregistrez-la.",num((resultBlob.size/1048576).toFixed(1)),"MP4")+T(" Sortie : {0} × {1}, {2} images/s.",w,h,f)+(noSound?T(" Le son n'a pas pu être ajouté dans ce mode sur ce navigateur. Pour le garder, choisissez l'export rapide."):""),"ok");
+  }catch(err){
+    try{if(ve&&ve.state!=="closed")ve.close();}catch(e){}
+    try{if(ae&&ae.state!=="closed")ae.close();}catch(e){}
+    setExporting(false);goTo(back);
+    setStatus(T("L'export fluide n'a pas abouti sur ce navigateur. Choisissez l'export rapide dans le menu Qualité et relancez."),"err");
+  }
+}
 $("export").addEventListener("click",async function(){
   if(exporting||pts.length<2)return;
-  var mime=pickMime(),w=video.videoWidth,h=video.videoHeight;
+  if(HQ_OK&&$("quality").value==="hq"){exportHQ();return;}
+  var mime=pickMime(),W0=video.videoWidth,H0=video.videoHeight,osc=outScale(),w=Math.floor(W0*osc/2)*2,h=Math.floor(H0*osc/2)*2,rst=Object.assign({},style,{bs:w/W0});
   var ec=document.createElement("canvas");ec.width=w;ec.height=h;
   if(!mime||!ec.captureStream){setStatus(T("Votre navigateur ne sait pas enregistrer de vidéo depuis cette page. Essayez avec une version récente de Chrome, Edge ou Safari."),"err");return;}
   var ectx=ec.getContext("2d");
-  var dur=tOut(),t0=trimIn,t1=dur;
-  if($("range").value==="shot"){t0=Math.max(trimIn,pts[0].t-1.5);t1=Math.min(dur,fadeEnd(scenePts(),style));if(t1<=t0+0.2){t0=trimIn;t1=dur;}}
+  var rg=exportRange(),t0=rg[0],t1=rg[1];
   cancelled=false;resultBlob=null;
   $("save").hidden=true;$("result").hidden=true;loupe.hidden=true;
   video.pause();
@@ -1256,13 +1416,13 @@ $("export").addEventListener("click",async function(){
     if(resultUrl)URL.revokeObjectURL(resultUrl);
     resultUrl=URL.createObjectURL(resultBlob);
     $("result").src=resultUrl;$("result").hidden=false;$("save").hidden=false;
-    setStatus(T("Vidéo prête ({0} Mo, format {1}). Vérifiez-la puis enregistrez-la.",num((resultBlob.size/1048576).toFixed(1)),resultExt.toUpperCase()),"ok");
+    setStatus(T("Vidéo prête ({0} Mo, format {1}). Vérifiez-la puis enregistrez-la.",num((resultBlob.size/1048576).toFixed(1)),resultExt.toUpperCase())+T(" Sortie : {0} × {1}.",w,h),"ok");
   };
   want=null;applied=null;
   await seekTo(t0);
   video.playbackRate=1;video.muted=false;
   var finished=false;
-  function paint(){ectx.drawImage(video,0,0,w,h);drawTracer(ectx,pts,video.currentTime,h,style);drawBoard(ectx,w,h,style.color);}
+  function paint(){ectx.setTransform(1,0,0,1,0,0);ectx.drawImage(video,0,0,w,h);ectx.setTransform(w/W0,0,0,h/H0,0,0);drawTracer(ectx,pts,video.currentTime,H0,rst);drawBoard(ectx,W0,H0,style.color);}
   function finish(){
     if(finished)return;finished=true;
     video.pause();
